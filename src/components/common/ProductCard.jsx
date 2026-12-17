@@ -21,7 +21,7 @@ export default function ProductCard({ product }) {
           webp={primaryImage?.webp}
           alt={primaryImage?.alt || `${product.name} — ${product.category}`}
           motif={product.motif}
-          fallbackLabel="Traditional Aipan Motif • Add Studio Photo"
+          fallbackLabel="Traditional Aipan Motif"
           compact
           imgClassName="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
         />

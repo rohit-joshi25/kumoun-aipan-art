@@ -428,7 +428,7 @@ export const PRODUCTS = [
     motif: 'wall-clock',
     images: [
       {
-        src: '/images/artwork/aipan-gear-clock-living-room.png',
+        src: '/images/artwork/aipan-gear-clock-living-room.jpeg',
         alt: 'Hand-Painted Aipan Gear Wall Clock mounted in a sunlit living room',
       },
       {

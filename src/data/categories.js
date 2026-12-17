@@ -44,7 +44,7 @@ export const CATEGORIES = [
     description:
       'Hand-painted crimson wall clocks bordered by fine Kumaoni Aipan patterns and metallic gear dials.',
     motif: 'wall-clock',
-    image: '/images/artwork/aipan-gear-clock-living-room.png',
+    image: '/images/artwork/aipan-gear-clock-living-room.jpeg',
     webp: null,
   },
   {

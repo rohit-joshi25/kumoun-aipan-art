@@ -10,12 +10,12 @@ export default function ContactPage() {
   const [contact, setContact] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
-  const [sent, setSent] = useState(false);
+  const [sentUrl, setSentUrl] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const url = buildGeneralEnquiryWhatsAppUrl({ name, contact, subject, message });
-    setSent(true);
+    setSentUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -57,7 +57,7 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-[#963A32] shrink-0 mt-1" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-[#2D1F18]">Region</p>
+                      <p className="font-medium text-[#2D1F18]">Studio Address</p>
                       <p>{BRAND.region}</p>
                     </div>
                   </div>
@@ -241,9 +241,18 @@ export default function ContactPage() {
                   <span>Send via WhatsApp</span>
                 </button>
 
-                {sent && (
+                {sentUrl && (
                   <p className="text-sm text-[#963A32]">
-                    Your enquiry has been prepared for WhatsApp.
+                    WhatsApp prepared —{' '}
+                    <a
+                      href={sentUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-medium"
+                    >
+                      click here if it didn&apos;t open
+                    </a>
+                    .
                   </p>
                 )}
               </form>

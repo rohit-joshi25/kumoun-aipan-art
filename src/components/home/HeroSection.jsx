@@ -21,8 +21,8 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Editorial Copy */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 border border-[#C8A477]/70 bg-white/75 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.2em] text-[#65483A]">
-              <Sparkles className="w-3.5 h-3.5 text-[#963A32]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 border border-[#C8A477]/70 bg-white/75 px-3 sm:px-3.5 py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#65483A]">
+              <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#963A32]" aria-hidden="true" />
               <span>Traditional Folk Art of Uttarakhand</span>
             </div>
 

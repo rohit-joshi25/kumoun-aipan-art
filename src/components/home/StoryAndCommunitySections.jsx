@@ -361,18 +361,18 @@ export function EnquiryNewsletterSection() {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedUrl, setSubmittedUrl] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!name.trim() || !contact.trim()) return;
-    setSubmitted(true);
     const url = buildGeneralEnquiryWhatsAppUrl({
       name: name.trim(),
       contact: contact.trim(),
       subject: 'Catalogue Updates & Artwork Enquiry',
       message: message.trim() || 'Please keep me informed about new collections and custom availability.',
     });
+    setSubmittedUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -439,9 +439,18 @@ export function EnquiryNewsletterSection() {
             </div>
 
             <div className="sm:col-span-2 flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-              {submitted ? (
+              {submittedUrl ? (
                 <p className="text-sm text-[#963A32] font-medium">
-                  Opening WhatsApp with your enquiry details...
+                  WhatsApp prepared —{' '}
+                  <a
+                    href={submittedUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    click here if it didn&apos;t open
+                  </a>
+                  .
                 </p>
               ) : (
                 <p className="text-xs text-[#65483A]">

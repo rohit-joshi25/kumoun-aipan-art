@@ -12,9 +12,7 @@ All brand metadata is centralised in `src/data/brand.js`:
 
 - **Brand Name:** Kumoun Aipan Art
 - **Tagline:** Where Tradition Meets Creativity.
-- **Region:** Kumaon, Uttarakhand, India
-- **WhatsApp:** `+91 78765 16970` (`https://wa.me/917876516970`)
-- **Email:** `latajoshi.pith@gmail.com`
+- **Studio Address:** Aincholi, Pithoragarh, Uttarakhand 262530, India
 - **Instagram:** [@kumoun_aipan.art](https://www.instagram.com/kumoun_aipan.art)
 - **Facebook:** [Kumoun Aipan Art](https://www.facebook.com/profile.php?id=61596229184289)
 
@@ -97,6 +95,7 @@ All brand metadata is centralised in `src/data/brand.js`:
 kumounaipanart/
 ├── public/
 │   ├── images/artwork/        # 35 authentic supplied artwork photographs
+│   ├── _redirects             # SPA fallback for Netlify / Cloudflare Pages
 │   ├── favicon.svg
 │   ├── robots.txt
 │   └── sitemap.xml
@@ -113,6 +112,7 @@ kumounaipanart/
 │   └── main.jsx
 ├── index.html
 ├── package.json
+├── vercel.json                # SPA fallback for Vercel
 └── vite.config.js
 ```
 

@@ -1,6 +1,22 @@
 import React, { useState } from 'react';
 import { AipanArtworkFrame } from './AipanMotifs';
 
+function ArtworkImage({ image, webp, alt, imgClassName, eager, onError }) {
+  return (
+    <picture className="block w-full h-full">
+      {webp && <source srcSet={webp} type="image/webp" />}
+      <img
+        src={image || webp}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        onError={onError}
+        className={imgClassName}
+      />
+    </picture>
+  );
+}
+
 /**
  * Renders supplied product/gallery photography with WebP `<picture>` support,
  * lazy loading, descriptive alt text, and clean fallback to a traditional
@@ -17,8 +33,9 @@ export default function ArtworkMedia({
   className = '',
   imgClassName = 'w-full h-full object-cover',
 }) {
-  const [hasError, setHasError] = useState(false);
-  const hasPhoto = Boolean((image || webp) && !hasError);
+  const sourceKey = `${image || ''}|${webp || ''}`;
+  const [failedKey, setFailedKey] = useState(null);
+  const hasPhoto = Boolean((image || webp) && failedKey !== sourceKey);
 
   if (!hasPhoto) {
     return (
@@ -32,16 +49,16 @@ export default function ArtworkMedia({
   }
 
   return (
-    <picture className={`block w-full h-full ${className}`}>
-      {webp && <source srcSet={webp} type="image/webp" />}
-      <img
-        src={image || webp}
+    <div className={`w-full h-full ${className}`}>
+      <ArtworkImage
+        key={sourceKey}
+        image={image}
+        webp={webp}
         alt={alt}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        onError={() => setHasError(true)}
-        className={imgClassName}
+        imgClassName={imgClassName}
+        eager={eager}
+        onError={() => setFailedKey(sourceKey)}
       />
-    </picture>
+    </div>
   );
 }

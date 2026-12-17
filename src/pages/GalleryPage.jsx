@@ -175,7 +175,7 @@ export default function GalleryPage() {
           onClick={closeLightbox}
         >
           <div
-            className="relative w-full max-w-4xl bg-[#FAF7F1] border border-[#C8A477] p-4 sm:p-6"
+            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#FAF7F1] border border-[#C8A477] p-4 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <button

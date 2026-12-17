@@ -141,7 +141,7 @@ export const GALLERY_ITEMS = [
     motif: 'wall-clock',
     aspect: 'wide',
     caption: 'Crimson timepiece wrapped in hand-painted Kumaoni Aipan rim borders with exposed metallic gears.',
-    image: '/images/artwork/aipan-gear-clock-living-room.png',
+    image: '/images/artwork/aipan-gear-clock-living-room.jpeg',
     webp: null,
     alt: 'Hand-Painted Aipan Gear Wall Clock mounted in a sunlit living room',
   },
