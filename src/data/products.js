@@ -3,7 +3,10 @@
  * Uses actual supplied artwork photographs from `public/images/artwork/`.
  *
  * Manual Update Guide:
- * - Set `price` as a number (e.g. `1499`) when ready; leave `null` for "Price on Request".
+ * - Pricing supports 3 modes via `pricingType`:
+ *   1. `'fixed'`: set `pricingType: 'fixed'` and numeric `price: 1499` -> displays "₹1,499"
+ *   2. `'starting'`: set `pricingType: 'starting'` and numeric `startingPrice: 999` -> displays "Starting from ₹999"
+ *   3. `'request'`: set `pricingType: 'request'` (with `price: null`) -> displays `priceLabel` ("Price on Request")
  * - Add `dimensions` and `materials` strings when confirmed; leave `null` if unspecified.
  */
 export const PRODUCTS = [
@@ -13,7 +16,9 @@ export const PRODUCTS = [
     name: 'Personalised Baby Milestone Aipan Frame',
     category: 'Personalised Photo Frames',
     categorySlug: 'personalised-photo-frames',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -40,7 +45,9 @@ export const PRODUCTS = [
     name: 'Neem Karoli Baba Mirror-Work Aipan Frame',
     category: 'Personalised Photo Frames',
     categorySlug: 'personalised-photo-frames',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -67,7 +74,9 @@ export const PRODUCTS = [
     name: 'Kedarnath Temple Heritage Aipan Frame',
     category: 'Personalised Photo Frames',
     categorySlug: 'personalised-photo-frames',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -98,7 +107,9 @@ export const PRODUCTS = [
     name: 'Hand-Painted Mayur (Peacock) Mandala Aipan Art',
     category: 'Traditional Aipan Artwork',
     categorySlug: 'traditional-aipan-artwork',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -125,7 +136,9 @@ export const PRODUCTS = [
     name: 'Classic White-Ground Ganesha Aipan Frame',
     category: 'Traditional Aipan Artwork',
     categorySlug: 'traditional-aipan-artwork',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -152,7 +165,9 @@ export const PRODUCTS = [
     name: 'Geru-Red Floral Corner Ganesha Aipan Artwork',
     category: 'Traditional Aipan Artwork',
     categorySlug: 'traditional-aipan-artwork',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -179,7 +194,9 @@ export const PRODUCTS = [
     name: 'Triple Sacred Mandala Panel (Om, Ganesha & Laxmi Paduka)',
     category: 'Devotional Artwork',
     categorySlug: 'devotional-artwork',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -214,7 +231,9 @@ export const PRODUCTS = [
     name: 'Radha Krishna Mirror-Work Aipan Frame',
     category: 'Devotional Artwork',
     categorySlug: 'devotional-artwork',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -241,7 +260,9 @@ export const PRODUCTS = [
     name: 'Khatu Shyam Ji Mirror-Work Aipan Frame',
     category: 'Devotional Artwork',
     categorySlug: 'devotional-artwork',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -268,7 +289,9 @@ export const PRODUCTS = [
     name: 'Sacred Om Mirror-Work Aipan Frame',
     category: 'Devotional Artwork',
     categorySlug: 'devotional-artwork',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -303,7 +326,9 @@ export const PRODUCTS = [
     name: 'Dual Om & Ganesha Polka-Border Wall Frame',
     category: 'Home Decor',
     categorySlug: 'home-decor',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -342,7 +367,9 @@ export const PRODUCTS = [
     name: 'Shubh Ganesha Mirror-Work Aipan Wall Frame',
     category: 'Home Decor',
     categorySlug: 'home-decor',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -381,7 +408,9 @@ export const PRODUCTS = [
     name: 'Twin Ganesha Blessing Mirror-Work Gift Set',
     category: 'Customised Gifts',
     categorySlug: 'customised-gifts',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -412,7 +441,9 @@ export const PRODUCTS = [
     name: 'Hand-Painted Aipan Gear Wall Clock',
     category: 'Aipan Wall Clocks',
     categorySlug: 'aipan-wall-clocks',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -455,7 +486,9 @@ export const PRODUCTS = [
     name: 'Gayatri Mantra & Om Hand-Painted Pooja Thali',
     category: 'Devotional Artwork',
     categorySlug: 'devotional-artwork',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -482,7 +515,9 @@ export const PRODUCTS = [
     name: 'Shri Ganesha Hand-Painted Aipan Pooja Thali',
     category: 'Devotional Artwork',
     categorySlug: 'devotional-artwork',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -509,7 +544,9 @@ export const PRODUCTS = [
     name: 'Hand-Painted Kumaoni Aipan Kalash & Lota',
     category: 'Home Decor',
     categorySlug: 'home-decor',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:
@@ -544,7 +581,9 @@ export const PRODUCTS = [
     name: 'Karwa Chauth & Festive Aipan Thali, Kalash & Channi Set',
     category: 'Customised Gifts',
     categorySlug: 'customised-gifts',
+    pricingType: 'request',
     price: null,
+    startingPrice: null,
     priceLabel: 'Price on Request',
     customisable: true,
     customisationDetails:

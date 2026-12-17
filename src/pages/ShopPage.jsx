@@ -4,6 +4,7 @@ import { Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import Seo from '../components/common/Seo';
 import ProductCard from '../components/common/ProductCard';
 import { AipanDivider } from '../components/common/AipanMotifs';
+import { BRAND } from '../data/brand';
 import { CATEGORIES } from '../data/categories';
 import { PRODUCTS } from '../data/products';
 
@@ -38,13 +39,41 @@ export default function ShopPage() {
   }, [activeCategory, onlyCustomisable, searchQuery]);
 
   const activeCategoryObj = CATEGORIES.find((c) => c.slug === activeCategory);
+  const shopPath = activeCategoryObj ? `/shop?category=${activeCategoryObj.slug}` : '/shop';
+
+  const breadcrumbData = useMemo(() => {
+    const baseUrl = BRAND.siteUrl.replace(/\/$/, '');
+    const items = [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Shop', item: `${baseUrl}/shop` },
+    ];
+    if (activeCategoryObj) {
+      items.push({
+        '@type': 'ListItem',
+        position: 3,
+        name: activeCategoryObj.name,
+        item: `${baseUrl}/shop?category=${activeCategoryObj.slug}`,
+      });
+    }
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: items,
+    };
+  }, [activeCategoryObj]);
 
   return (
     <>
       <Seo
         title={activeCategoryObj ? activeCategoryObj.name : 'Shop Collection'}
-        description="Browse handmade Kumaoni Aipan artwork: personalised photo frames, traditional Aipan panels, devotional pieces, wall clocks, home decor, and customised gifts."
-        path="/shop"
+        description={
+          activeCategoryObj
+            ? activeCategoryObj.description
+            : 'Browse handmade Kumaoni Aipan artwork: personalised photo frames, traditional Aipan panels, devotional pieces, wall clocks, home decor, and customised gifts.'
+        }
+        path={shopPath}
+        image={activeCategoryObj?.image}
+        structuredData={breadcrumbData}
       />
 
       {/* Page Header */}

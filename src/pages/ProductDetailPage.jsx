@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -12,6 +12,7 @@ import {
 import Seo from '../components/common/Seo';
 import ArtworkMedia from '../components/common/ArtworkMedia';
 import ProductCard from '../components/common/ProductCard';
+import { BRAND } from '../data/brand';
 import { getProductBySlug, getRelatedProducts } from '../data/products';
 import { buildProductWhatsAppUrl, getProductPriceText } from '../utils/whatsapp';
 
@@ -51,9 +52,86 @@ function ProductDetailContent({ product }) {
 
   const images = product.images?.length ? product.images : [null];
   const activeImage = images[selectedIndex] || null;
+  const primaryImage = product.images?.[0] || null;
   const priceText = getProductPriceText(product);
   const whatsappOrderUrl = buildProductWhatsAppUrl(product, quantity);
   const relatedProducts = getRelatedProducts(product, 3);
+
+  const structuredData = useMemo(() => {
+    const baseUrl = BRAND.siteUrl.replace(/\/$/, '');
+    const productUrl = `${baseUrl}/product/${product.slug}`;
+    const imageUrls = (product.images || [])
+      .map((img) => img?.src || img?.fallback)
+      .filter(Boolean)
+      .map((src) => (`${baseUrl}${src.startsWith('/') ? src : `/${src}`}`));
+
+    const productSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      sku: product.id,
+      description: product.description,
+      category: product.category,
+      url: productUrl,
+      brand: {
+        '@type': 'Brand',
+        name: BRAND.name,
+      },
+      ...(imageUrls.length > 0 ? { image: imageUrls } : {}),
+    };
+
+    if (product.pricingType === 'fixed' && typeof product.price === 'number') {
+      productSchema.offers = {
+        '@type': 'Offer',
+        priceCurrency: 'INR',
+        price: product.price,
+        url: productUrl,
+      };
+    } else if (
+      product.pricingType === 'starting' &&
+      typeof product.startingPrice === 'number'
+    ) {
+      productSchema.offers = {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'INR',
+        lowPrice: product.startingPrice,
+        url: productUrl,
+      };
+    }
+
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${baseUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Shop',
+          item: `${baseUrl}/shop`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: product.category,
+          item: `${baseUrl}/shop?category=${product.categorySlug}`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 4,
+          name: product.name,
+          item: productUrl,
+        },
+      ],
+    };
+
+    return [productSchema, breadcrumbSchema];
+  }, [product]);
 
   return (
     <>
@@ -61,6 +139,10 @@ function ProductDetailContent({ product }) {
         title={product.name}
         description={product.shortDescription}
         path={`/product/${product.slug}`}
+        image={primaryImage?.src || primaryImage?.fallback}
+        imageAlt={primaryImage?.alt || `${product.name} — ${product.category}`}
+        type="product"
+        structuredData={structuredData}
       />
 
       <section className="bg-[#FAF7F1] border-b border-[#C8A477]/40 py-4">

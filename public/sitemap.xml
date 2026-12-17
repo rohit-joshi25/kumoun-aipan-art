@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Main Pages -->
   <url>
     <loc>https://kumounaipanart.com/</loc>
     <changefreq>weekly</changefreq>
@@ -29,5 +30,97 @@
     <loc>https://kumounaipanart.com/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+
+  <!-- Product Pages -->
+  <url>
+    <loc>https://kumounaipanart.com/product/newborn-milestone-aipan-keepsake-frame</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/neem-karoli-baba-aipan-photo-frame</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/kedarnath-temple-heritage-aipan-frame</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/handpainted-peacock-mandala-aipan-artwork</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/white-ground-ganesha-traditional-aipan-frame</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/geru-red-floral-corner-ganesha-aipan</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/triple-sacred-mandala-om-ganesha-laxmi-paduka</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/radha-krishna-mirror-work-aipan-frame</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/khatu-shyam-ji-mirror-work-aipan-frame</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/sacred-om-mirror-work-aipan-frame</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/dual-om-ganesha-mirror-work-wall-frame</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/shubh-ganesha-mirror-work-polka-frame</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/twin-ganesha-blessing-gift-frames</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/kumaoni-mandala-handpainted-wall-clock</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/gayatri-mantra-om-aipan-pooja-thali-set</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/shri-ganesha-handpainted-aipan-pooja-thali</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/handpainted-kumaoni-aipan-kalash-lota</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kumounaipanart.com/product/karwa-chauth-festive-aipan-thali-kalash-set</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

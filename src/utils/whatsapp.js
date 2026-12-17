@@ -15,11 +15,28 @@ export function formatCurrencyINR(amount) {
 }
 
 /**
- * Returns formatted price string or a transparent fallback label.
+ * Returns formatted price string supporting fixed, starting, and request pricing.
+ * - pricingType: 'fixed' -> "₹1,499"
+ * - pricingType: 'starting' -> "Starting from ₹999"
+ * - pricingType: 'request' (or unset) -> priceLabel || "Price on Request"
  */
 export function getProductPriceText(product) {
-  const formatted = formatCurrencyINR(product?.price);
-  if (formatted) return formatted;
+  const mode = product?.pricingType;
+  const fixedFormatted = formatCurrencyINR(product?.price);
+  const startingFormatted = formatCurrencyINR(product?.startingPrice);
+
+  if (mode === 'fixed' && fixedFormatted) {
+    return fixedFormatted;
+  }
+  if (mode === 'starting' && (startingFormatted || fixedFormatted)) {
+    return `Starting from ${startingFormatted || fixedFormatted}`;
+  }
+  if (!mode && fixedFormatted) {
+    return fixedFormatted;
+  }
+  if (!mode && startingFormatted) {
+    return `Starting from ${startingFormatted}`;
+  }
   return product?.priceLabel || 'Price on Request';
 }
 
