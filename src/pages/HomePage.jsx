@@ -1,13 +1,12 @@
 import React from 'react';
 import Seo from '../components/common/Seo';
 import HeroSection from '../components/home/HeroSection';
+import HighlightsMarquee from '../components/home/HighlightsMarquee';
 import {
-  BrandIntroSection,
   CategoryGridSection,
   FeaturedArtworkSection,
 } from '../components/home/CatalogueSections';
 import {
-  CraftsmanshipSection,
   PersonalisedPromoSection,
   CulturalHeritageSection,
   TestimonialsSection,
@@ -21,7 +20,7 @@ const HOME_STRUCTURED_DATA = {
   '@type': 'LocalBusiness',
   name: BRAND.name,
   description:
-    'Traditional Kumaoni Aipan art from Uttarakhand—handcrafted frames, devotional artwork, wall clocks, home decor, and customised gifts.',
+    'Hand-painted Kumaoni Aipan photo frames, wall clocks, pooja thalis, kalash pots, and custom gifts made in Pithoragarh, Uttarakhand.',
   url: BRAND.siteUrl,
   email: BRAND.email,
   telephone: BRAND.whatsappDisplay,
@@ -43,15 +42,14 @@ export default function HomePage() {
       <Seo
         path="/"
         image="/images/artwork/om-himalayan-peaks-vertical.jpeg"
-        imageAlt="Handcrafted Sacred Om Kumaoni Aipan artwork framed against the Himalayan peaks"
-        description="Kumoun Aipan Art — Where Tradition Meets Creativity. Discover traditional Kumaoni Aipan art from Uttarakhand, handmade photo frames, devotional pieces, wall clocks, and bespoke gifts."
+        imageAlt="Hand-painted Om Aipan frame photographed against the Himalayan peaks"
+        description="Hand-painted Kumaoni Aipan photo frames, wall clocks, pooja thalis, kalash pots, and custom gifts made in Pithoragarh, Uttarakhand."
         structuredData={HOME_STRUCTURED_DATA}
       />
       <HeroSection />
-      <BrandIntroSection />
-      <CategoryGridSection />
+      <HighlightsMarquee />
       <FeaturedArtworkSection />
-      <CraftsmanshipSection />
+      <CategoryGridSection />
       <PersonalisedPromoSection />
       <CulturalHeritageSection />
       <TestimonialsSection />

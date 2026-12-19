@@ -1,32 +1,31 @@
 /**
- * Centralised local product catalogue for Kumoun Aipan Art.
- * Uses actual supplied artwork photographs from `public/images/artwork/`.
+ * Product catalogue for Kumoun Aipan Art.
+ * Uses real artwork photos from `public/images/artwork/`.
  *
- * Manual Update Guide:
- * - Pricing supports 3 modes via `pricingType`:
- *   1. `'fixed'`: set `pricingType: 'fixed'` and numeric `price: 1499` -> displays "₹1,499"
- *   2. `'starting'`: set `pricingType: 'starting'` and numeric `startingPrice: 999` -> displays "Starting from ₹999"
- *   3. `'request'`: set `pricingType: 'request'` (with `price: null`) -> displays `priceLabel` ("Price on Request")
- * - Add `dimensions` and `materials` strings when confirmed; leave `null` if unspecified.
+ * Updating prices & specs:
+ * - pricingType: 'fixed' with numeric `price` -> shows "₹1,499"
+ * - pricingType: 'starting' with numeric `startingPrice` -> shows "From ₹999"
+ * - pricingType: 'request' (default when price is null) -> shows "Ask price on WhatsApp"
+ * - Fill in `dimensions` and `materials` strings once confirmed; leave `null` to hide them.
  */
 export const PRODUCTS = [
   {
     id: 'KAA-PF-001',
     slug: 'newborn-milestone-aipan-keepsake-frame',
-    name: 'Personalised Baby Milestone Aipan Frame',
-    category: 'Personalised Photo Frames',
+    name: 'Baby Milestone Photo Frame',
+    category: 'Photo Frames',
     categorySlug: 'personalised-photo-frames',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Customisable with multiple family or baby milestone photographs, names, birth dates, and traditional geometric borders.',
+      'Add your baby or family photos, names, birth date, and preferred border colours.',
     shortDescription:
-      'Five-portrait keepsake frame encircled by hand-painted Kumaoni Aipan geometric borders.',
+      'Five round photo cutouts bordered by hand-painted red-and-white Aipan patterns.',
     description:
-      'A deeply personal heirloom piece featuring five circular portrait windows surrounded by intricate white-on-red Aipan latticework and auspicious border geometry—crafted to celebrate newborn arrivals and family milestones.',
+      'Made to hold five favourite baby or family photos inside circular windows, surrounded by hand-drawn white Aipan latticework on a red base.',
     dimensions: null,
     materials: null,
     featured: true,
@@ -35,27 +34,27 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/newborn-milestone-aipan-frame.jpeg',
-        alt: 'Personalised Baby Milestone Aipan Multi-Photo Frame with circular cutouts',
+        alt: 'Baby milestone photo frame with five circular cutouts and hand-painted Aipan borders',
       },
     ],
   },
   {
     id: 'KAA-PF-002',
     slug: 'neem-karoli-baba-aipan-photo-frame',
-    name: 'Neem Karoli Baba Mirror-Work Aipan Frame',
-    category: 'Personalised Photo Frames',
+    name: 'Neem Karoli Baba Mirror-Work Frame',
+    category: 'Photo Frames',
     categorySlug: 'personalised-photo-frames',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Available with custom portrait selection, preferred frame finish, and personalised blessing notes.',
+      'Choice of portrait photo, frame finish, and optional short text or date.',
     shortDescription:
-      'Portrait of Neem Karoli Baba framed by delicate mirror-work and Kumaoni floral triangle borders.',
+      'Portrait framed with mirror-work ring, floral corners, and red-and-white Aipan triangles.',
     description:
-      'Combining devotion and folk artistry, this framed piece places a serene portrait inside a hand-embellished circular mirror halo, bounded by crisp geometric Aipan borders and corner floral motifs.',
+      'A portrait of Neem Karoli Baba set inside a hand-placed circle of small mirrors, finished with crisp white Aipan borders and corner florals.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -64,27 +63,27 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/neem-karoli-baba-photo-frame.jpeg',
-        alt: 'Neem Karoli Baba framed inside traditional mirror-work Kumaoni Aipan borders',
+        alt: 'Neem Karoli Baba portrait framed with mirror-work and Kumaoni Aipan borders',
       },
     ],
   },
   {
     id: 'KAA-PF-003',
     slug: 'kedarnath-temple-heritage-aipan-frame',
-    name: 'Kedarnath Temple Heritage Aipan Frame',
-    category: 'Personalised Photo Frames',
+    name: 'Kedarnath Temple Aipan Frame',
+    category: 'Photo Frames',
     categorySlug: 'personalised-photo-frames',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Can be personalised with family names, pilgrimage dates, or custom spiritual photography.',
+      'Can include family names, yatra dates, or a different temple photo.',
     shortDescription:
-      'Sacred Kedarnath shrine centrepiece surrounded by hand-painted Aipan triangles and mirror petals.',
+      'Kedarnath shrine photo surrounded by mirror petals and hand-painted Aipan borders.',
     description:
-      'Honouring the sacred Himalayas of Uttarakhand, this keepsake frames the Kedarnath Temple inside a sunburst of hand-placed mirrorwork and traditional red-and-white Kumaoni geometric borders.',
+      'Kedarnath Temple framed at the centre of a hand-placed mirror halo, bordered with traditional red-and-white Kumaoni triangle patterns.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -93,31 +92,31 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/kedarnath-pahadi-shawl-frame.jpeg',
-        alt: 'Kedarnath Temple Aipan photo frame styled beside traditional pahadi woven shawl',
+        alt: 'Kedarnath Temple Aipan photo frame beside a woven pahadi shawl',
       },
       {
         src: '/images/artwork/kedarnath-mandir-photo-frame.jpeg',
-        alt: 'Front view of Kedarnath Temple Aipan mirror-work frame',
+        alt: 'Front view of the Kedarnath Temple Aipan mirror-work frame',
       },
     ],
   },
   {
     id: 'KAA-TA-001',
     slug: 'handpainted-peacock-mandala-aipan-artwork',
-    name: 'Hand-Painted Mayur (Peacock) Mandala Aipan Art',
-    category: 'Traditional Aipan Artwork',
+    name: 'Peacock Mandala Aipan Painting',
+    category: 'Traditional Aipan',
     categorySlug: 'traditional-aipan-artwork',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Available unframed or framed on request with custom sizing options.',
+      'Available unframed or framed, in custom sizes on request.',
     shortDescription:
-      'Traditional Kumaoni mandala centred around an intricate hand-painted peacock and corner florals.',
+      'Hand-painted peacock at the centre of classic white-on-red Aipan mandala rings.',
     description:
-      'Richly detailed concentric rings of classic Aipan geometry surround a colourful traditional peacock motif at the centre, accented with hand-painted lotus corners on a deep crimson-red ground.',
+      'Rings of traditional white Aipan linework painted around a colourful central peacock, finished with lotus motifs in each corner on a deep red base.',
     dimensions: null,
     materials: null,
     featured: true,
@@ -126,27 +125,27 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/peacock-mandala-aipan-art.jpeg',
-        alt: 'Hand-painted Mayur Peacock Mandala traditional Kumaoni Aipan wall artwork',
+        alt: 'Hand-painted peacock mandala in traditional Kumaoni Aipan style',
       },
     ],
   },
   {
     id: 'KAA-TA-002',
     slug: 'white-ground-ganesha-traditional-aipan-frame',
-    name: 'Classic White-Ground Ganesha Aipan Frame',
-    category: 'Traditional Aipan Artwork',
+    name: 'Red-on-White Ganesha Aipan Frame',
+    category: 'Traditional Aipan',
     categorySlug: 'traditional-aipan-artwork',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Customisable border accents and framing style available on request.',
+      'Border colour accents and frame style can be adjusted when ordering.',
     shortDescription:
-      'Inverted red-on-white Kumaoni Aipan composition featuring a central Ganesha mandala and carved frame.',
+      'Inverted red linework on a white base featuring a central Ganesha mandala.',
     description:
-      'A crisp, meditative variation of traditional Kumaoni brushwork—fine red-ochre motifs on a bright white surface framed inside an ivory mat and textured wooden border.',
+      'A lighter take on Aipan: red linework painted over a bright white ground, set inside an ivory mat and carved wooden frame.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -155,27 +154,27 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/ganesha-white-easel-mountains.jpeg',
-        alt: 'White-ground Ganesha traditional Aipan frame displayed on a wooden easel in the hills',
+        alt: 'White-ground Ganesha Aipan frame on a wooden easel in the hills',
       },
     ],
   },
   {
     id: 'KAA-TA-003',
     slug: 'geru-red-floral-corner-ganesha-aipan',
-    name: 'Geru-Red Floral Corner Ganesha Aipan Artwork',
-    category: 'Traditional Aipan Artwork',
+    name: 'Floral Corner Ganesha Wall Piece',
+    category: 'Traditional Aipan',
     categorySlug: 'traditional-aipan-artwork',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Available in custom portrait dimensions and optional corner embellishments.',
+      'Available in custom portrait sizes and frame finishes.',
     shortDescription:
-      'Vertical crimson-red Aipan wall piece with a hand-drawn Ganesha medallion and foliate borders.',
+      'Vertical deep-red Aipan painting with a Ganesha centre and floral corner accents.',
     description:
-      'Painted in authentic deep geru-red and crisp white rice-paste tones, this vertical artwork frames an auspicious Ganesha mandala with scalloped leaf borders and corner flower accents.',
+      'Classic deep geru-red base with crisp white brushwork around a central Ganesha medallion, bordered by scalloped leaf lines and corner flowers.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -184,27 +183,27 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/ganesha-floral-corner-vertical.jpeg',
-        alt: 'Vertical geru-red Ganesha Aipan artwork in a carved wooden frame',
+        alt: 'Vertical geru-red Ganesha Aipan artwork in a wooden frame',
       },
     ],
   },
   {
     id: 'KAA-DA-001',
     slug: 'triple-sacred-mandala-om-ganesha-laxmi-paduka',
-    name: 'Triple Sacred Mandala Panel (Om, Ganesha & Laxmi Paduka)',
-    category: 'Devotional Artwork',
+    name: 'Om, Ganesha & Laxmi Paduka Panel',
+    category: 'Devotional & Pooja',
     categorySlug: 'devotional-artwork',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Customisable panel dimensions and motif arrangement for home entryways or mandirs.',
+      'Panel size and symbol order can be adjusted for entryways or home mandirs.',
     shortDescription:
-      'Statement horizontal Aipan panel uniting Om, Shri Ganesha, and auspicious Laxmi Paduka mandalas.',
+      'Wide three-mandala wall panel combining Om, Ganesha, and Laxmi Paduka.',
     description:
-      'An heirloom statement piece celebrating Kumaon’s devotional iconography. Three concentric mirror-accented mandalas—Om, Lord Ganesha, and Laxmi Paduka—are woven into rich geometric borders within a carved dark wood frame.',
+      'Three mirror-edged mandalas (Om, Ganesha, and Laxmi Paduka) painted across a wide horizontal board with detailed geometric borders inside a dark wood frame.',
     dimensions: null,
     materials: null,
     featured: true,
@@ -213,35 +212,35 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/triple-sacred-editorial-wall.jpeg',
-        alt: 'Triple Sacred Mandala Aipan Wall Panel featuring Om, Ganesha, and Laxmi Paduka above a console',
+        alt: 'Wide wall panel featuring Om, Ganesha, and Laxmi Paduka Aipan mandalas',
       },
       {
         src: '/images/artwork/triple-sacred-front-panel.jpeg',
-        alt: 'Close front view of Triple Sacred Mandala Aipan panel showing detailed border brushwork',
+        alt: 'Front closeup of the Om, Ganesha, and Laxmi Paduka Aipan panel',
       },
       {
         src: '/images/artwork/triple-sacred-living-room.jpeg',
-        alt: 'Triple Sacred Mandala Aipan artwork styled in a warm living room',
+        alt: 'Three-mandala Aipan panel hung in a living room',
       },
     ],
   },
   {
     id: 'KAA-DA-002',
     slug: 'radha-krishna-mirror-work-aipan-frame',
-    name: 'Radha Krishna Mirror-Work Aipan Frame',
-    category: 'Devotional Artwork',
+    name: 'Radha Krishna Mirror-Work Frame',
+    category: 'Devotional & Pooja',
     categorySlug: 'devotional-artwork',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Can be tailored with custom devotional calligraphy or anniversary gifting notes.',
+      'Optional text, blessing line, or gifting note can be added.',
     shortDescription:
-      'Serene Radha Krishna centrepiece framed by lacy white Aipan borders and teardrop mirrorwork.',
+      'Radha Krishna portrait framed by white floral Aipan borders and teardrop mirrors.',
     description:
-      'Designed for prayer corners and peaceful living spaces, pairing a classic depiction of Radha Krishna with finely hand-drawn floral corner vines and concentric mirror petals.',
+      'A calm piece for prayer corners and living rooms, pairing a classic Radha Krishna image with hand-drawn corner vines and rings of small mirrors.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -250,27 +249,27 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/radha-krishna-photo-frame.jpeg',
-        alt: 'Radha Krishna devotional artwork surrounded by Kumaoni Aipan mandala and mirror petals',
+        alt: 'Radha Krishna artwork surrounded by an Aipan mandala and mirror petals',
       },
     ],
   },
   {
     id: 'KAA-DA-003',
     slug: 'khatu-shyam-ji-mirror-work-aipan-frame',
-    name: 'Khatu Shyam Ji Mirror-Work Aipan Frame',
-    category: 'Devotional Artwork',
+    name: 'Khatu Shyam Ji Mirror-Work Frame',
+    category: 'Devotional & Pooja',
     categorySlug: 'devotional-artwork',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Available in custom sizes for home altars and devotional gifting.',
+      'Available in custom sizes for home mandirs or gifting.',
     shortDescription:
-      'Devotional Khatu Shyam Ji portrait encircled by layered Aipan patterns and traditional borders.',
+      'Khatu Shyam Ji portrait encircled by layered white Aipan brushwork and mirrors.',
     description:
-      'Handcrafted with concentric rings of intricate white brushwork and subtle reflective mirror accents surrounding a revered portrait of Khatu Shyam Ji.',
+      'Concentric rings of white Aipan patterns and reflective mirror accents painted around a central portrait of Khatu Shyam Ji.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -279,27 +278,27 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/khatu-shyam-photo-frame.jpeg',
-        alt: 'Khatu Shyam Ji framed inside a detailed hand-painted Kumaoni Aipan mandala',
+        alt: 'Khatu Shyam Ji portrait inside a hand-painted Aipan mandala',
       },
     ],
   },
   {
     id: 'KAA-DA-004',
     slug: 'sacred-om-mirror-work-aipan-frame',
-    name: 'Sacred Om Mirror-Work Aipan Frame',
-    category: 'Devotional Artwork',
+    name: 'Om Mirror-Work Aipan Frame',
+    category: 'Devotional & Pooja',
     categorySlug: 'devotional-artwork',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Available in vertical or landscape format and custom frame finishes.',
+      'Made in vertical or horizontal format with your preferred frame colour.',
     shortDescription:
-      'Meditative Om mandala encircled by mirror petals and classic Kumaoni corner motifs.',
+      'Hand-painted Om mandala with mirror petals on a deep red base.',
     description:
-      'Hand-painted on crimson canvas and embellished with delicate mirrorwork, this Om mandala captures the serenity of Kumaoni devotional art for meditation rooms and entryways.',
+      'Om painted at the centre of radiating white petal lines and small mirrors, bordered with traditional Kumaoni corner motifs. Works well near entryways or in pooja rooms.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -308,35 +307,35 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/om-himalayan-peaks-vertical.jpeg',
-        alt: 'Vertical Sacred Om Aipan frame photographed against snow-capped Himalayan peaks',
+        alt: 'Vertical Om Aipan frame photographed in front of Himalayan peaks',
       },
       {
         src: '/images/artwork/om-mirror-kumaon-hills.jpeg',
-        alt: 'Landscape Sacred Om mirror-work Aipan frame in Kumaon hills',
+        alt: 'Horizontal Om mirror-work Aipan frame photographed in the Kumaon hills',
       },
       {
         src: '/images/artwork/om-mirror-closeup.jpeg',
-        alt: 'Detailed closeup of Om mandala brushwork and mirror accents',
+        alt: 'Closeup of the Om mandala brushwork and mirror work',
       },
     ],
   },
   {
     id: 'KAA-HD-001',
     slug: 'dual-om-ganesha-mirror-work-wall-frame',
-    name: 'Dual Om & Ganesha Polka-Border Wall Frame',
+    name: 'Dual Om & Ganesha Wall Frame',
     category: 'Home Decor',
     categorySlug: 'home-decor',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Customisable background palette and sizing for living room focal walls.',
+      'Background tone and frame dimensions can be customised for your wall.',
     shortDescription:
-      'Wide twin-mandala wall artwork pairing Om and Ganesha against warm ochre dotwork.',
+      'Wide twin-mandala frame pairing Om and Ganesha over warm ochre dotwork.',
     description:
-      'A rich contemporary-traditional fusion featuring twin mirror-edged mandalas of Om and Lord Ganesha set over warm earth-toned polka patterns inside a textured dark wood frame.',
+      'Two mirror-edged mandalas (Om and Ganesha) painted side by side over warm earth-toned dotwork inside a textured dark wood frame.',
     dimensions: null,
     materials: null,
     featured: true,
@@ -345,39 +344,39 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/om-ganesha-dual-wall-interior.jpeg',
-        alt: 'Dual Om and Ganesha mirror-work Aipan frame styled in a sunlit interior',
+        alt: 'Dual Om and Ganesha mirror-work Aipan frame hung in a sunlit room',
       },
       {
         src: '/images/artwork/om-ganesha-dual-flatlay.jpeg',
-        alt: 'Full flat-lay view of Dual Om and Ganesha Aipan wall frame',
+        alt: 'Flat-lay view of the Dual Om and Ganesha Aipan wall frame',
       },
       {
         src: '/images/artwork/om-mirror-closeup.jpeg',
-        alt: 'Detail of the Om mandala with mirror accents',
+        alt: 'Closeup of the Om mandala with mirror accents',
       },
       {
         src: '/images/artwork/ganesha-mirror-closeup.jpeg',
-        alt: 'Detail of the Ganesha mandala with mirror accents',
+        alt: 'Closeup of the Ganesha mandala with mirror accents',
       },
     ],
   },
   {
     id: 'KAA-HD-002',
     slug: 'shubh-ganesha-mirror-work-polka-frame',
-    name: 'Shubh Ganesha Mirror-Work Aipan Wall Frame',
+    name: 'Ganesha Mirror-Work Tabletop Frame',
     category: 'Home Decor',
     categorySlug: 'home-decor',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Available with warm ivory mat or carved dark-wood frame options.',
+      'Available with an ivory mat or carved dark-wood frame.',
     shortDescription:
-      'Single Ganesha mirror-work mandala set against warm terracotta-ochre dotwork.',
+      'Single Ganesha mirror-work mandala on a warm terracotta-ochre dotted ground.',
     description:
-      'Handcrafted to bring warmth and auspicious presence to study tables, consoles, and living spaces—pairing intricate central Aipan brushwork with radial mirrors and golden floral dots.',
+      'Sized for side tables, shelves, or small walls. Combines a hand-painted central Ganesha motif with radiating mirrors and golden dots.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -386,39 +385,39 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/ganesha-mirror-tabletop-frame.jpeg',
-        alt: 'Shubh Ganesha mirror-work Aipan frame styled on a wooden tabletop with diya',
+        alt: 'Ganesha mirror-work Aipan frame on a wooden table beside a diya',
       },
       {
         src: '/images/artwork/ganesha-himalayan-peaks.jpeg',
-        alt: 'Shubh Ganesha mirror-work Aipan frame photographed with Himalayan peaks',
+        alt: 'Ganesha mirror-work Aipan frame against Himalayan peaks',
       },
       {
         src: '/images/artwork/ganesha-pine-hills.jpeg',
-        alt: 'Shubh Ganesha mirror-work Aipan frame against Himalayan pine forests',
+        alt: 'Ganesha mirror-work Aipan frame with pine trees behind',
       },
       {
         src: '/images/artwork/ganesha-kumaon-meadow.jpeg',
-        alt: 'Shubh Ganesha mirror-work Aipan frame in Kumaon hills',
+        alt: 'Ganesha mirror-work Aipan frame in the Kumaon hills',
       },
     ],
   },
   {
     id: 'KAA-CG-001',
     slug: 'twin-ganesha-blessing-gift-frames',
-    name: 'Twin Ganesha Blessing Mirror-Work Gift Set',
-    category: 'Customised Gifts',
+    name: 'Twin Ganesha Gift Frame Pair',
+    category: 'Gift Sets',
     categorySlug: 'customised-gifts',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Ideal for wedding return gifts, Griha Pravesh hampers, or coordinated family gifting with personalised notes.',
+      'Good for wedding return gifts, Griha Pravesh hampers, or family gifts with a short note.',
     shortDescription:
-      'Coordinated pair of handcrafted Ganesha mirror-work Aipan frames for gifting.',
+      'Matching pair of hand-painted Ganesha mirror-work frames ready for gifting.',
     description:
-      'Created as thoughtful handmade gifts for housewarmings, weddings, and festive occasions—each framed Ganesha mandala reflects hours of patient brushwork and mirror embellishment.',
+      'A matched pair of framed Ganesha mandalas with hand-placed mirror borders, made for housewarmings, weddings, and festive gifts.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -427,11 +426,11 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/ganesha-twin-frames-valley.jpeg',
-        alt: 'Pair of matching Ganesha mirror-work Aipan gift frames overlooking mountain valley',
+        alt: 'Pair of matching Ganesha mirror-work Aipan frames overlooking a mountain valley',
       },
       {
         src: '/images/artwork/ganesha-himalayan-peaks.jpeg',
-        alt: 'Individual Ganesha mirror-work Aipan frame detail',
+        alt: 'Single Ganesha mirror-work Aipan frame detail',
       },
     ],
   },
@@ -439,19 +438,19 @@ export const PRODUCTS = [
     id: 'KAA-WC-001',
     slug: 'kumaoni-mandala-handpainted-wall-clock',
     name: 'Hand-Painted Aipan Gear Wall Clock',
-    category: 'Aipan Wall Clocks',
+    category: 'Wall Clocks',
     categorySlug: 'aipan-wall-clocks',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Hand-painted crimson clock frame with detailed Aipan side borders and exposed metallic gear centrepiece; custom colour or motif accents available on request.',
+      'Custom rim colours and Aipan border styles available when ordering.',
     shortDescription:
-      'Circular crimson wall clock hand-painted along the rim with Kumaoni Aipan motifs and exposed gear dial.',
+      'Round crimson wall clock with hand-painted Aipan borders and an exposed gear dial.',
     description:
-      'Where functional horology meets Kumaoni folk artistry—this deep crimson wall clock features intricate hand-painted white and ochre Aipan geometric borders wrapping both the dial rim and the entire outer wooden edge, paired with a glass cover and sculptural metallic gear centrepiece.',
+      'A deep crimson round clock with white and ochre Aipan borders painted along both the dial rim and the entire outer side edge, finished with a glass front and exposed metallic gears.',
     dimensions: null,
     materials: null,
     featured: true,
@@ -460,43 +459,43 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/aipan-gear-clock-living-room.jpeg',
-        alt: 'Hand-Painted Aipan Gear Wall Clock mounted in a sunlit living room',
+        alt: 'Hand-painted Aipan gear wall clock hanging in a living room',
       },
       {
         src: '/images/artwork/aipan-gear-clock-top-angle.jpeg',
-        alt: 'Angled top view of the Aipan Gear Wall Clock showing exposed gears and painted rim',
+        alt: 'Top angle of the Aipan gear wall clock showing the exposed gears and painted rim',
       },
       {
         src: '/images/artwork/aipan-gear-clock-side-rim-1.jpeg',
-        alt: 'Side detail of hand-painted Kumaoni Aipan patterns along the clock edge',
+        alt: 'Side edge detail showing hand-painted Aipan border around the clock',
       },
       {
         src: '/images/artwork/aipan-gear-clock-workshop-rim.jpeg',
-        alt: 'Workshop closeup of intricate Aipan brushwork on the circular clock rim',
+        alt: 'Closeup of painted Aipan detailing on the round clock rim',
       },
       {
         src: '/images/artwork/aipan-gear-clock-artisan-view.jpeg',
-        alt: 'Overhead artisan studio view of the finished Aipan Wall Clock',
+        alt: 'Overhead view of the finished Aipan wall clock',
       },
     ],
   },
   {
     id: 'KAA-DA-005',
     slug: 'gayatri-mantra-om-aipan-pooja-thali-set',
-    name: 'Gayatri Mantra & Om Hand-Painted Pooja Thali',
-    category: 'Devotional Artwork',
+    name: 'Gayatri Mantra & Om Pooja Thali',
+    category: 'Devotional & Pooja',
     categorySlug: 'devotional-artwork',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Available individually or as coordinated sets of three with custom mantra calligraphy or border palettes.',
+      'Order singly or as a matching set of three, with your choice of border colours.',
     shortDescription:
-      'Deep crimson hand-painted pooja thali inscribed with the Gayatri Mantra around a radiant Om.',
+      'Deep red scalloped pooja thali painted with Om and the Gayatri Mantra.',
     description:
-      'Thoughtfully hand-painted in traditional red and golden-ochre tones, each scalloped plate features a raised central Om surrounded by sunbeams and fine Devanagari Gayatri Mantra lettering framed by rhythmic Aipan borders.',
+      'Hand-painted in red and golden-ochre tones with a raised Om at the centre, sunburst lines, and Devanagari Gayatri Mantra lettering framed by Aipan borders.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -505,27 +504,27 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/gayatri-mantra-aipan-thali-set.jpeg',
-        alt: 'Three hand-painted Gayatri Mantra and Om Aipan pooja thalis arranged on woven jute',
+        alt: 'Three hand-painted Gayatri Mantra and Om Aipan pooja thalis on woven jute',
       },
     ],
   },
   {
     id: 'KAA-DA-006',
     slug: 'shri-ganesha-handpainted-aipan-pooja-thali',
-    name: 'Shri Ganesha Hand-Painted Aipan Pooja Thali',
-    category: 'Devotional Artwork',
+    name: 'Shri Ganesha Pooja Thali',
+    category: 'Devotional & Pooja',
     categorySlug: 'devotional-artwork',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Customisable as a single ritual thali or paired with matching hand-painted kalash.',
+      'Available on its own or paired with a matching hand-painted kalash.',
     shortDescription:
-      'Hand-painted Ganesha centrepiece encircled by floral petals, diamond lattice, and radial Aipan rings.',
+      'Red pooja thali with a central white Ganesha motif and layered Aipan rings.',
     description:
-      'Crafted for auspicious ceremonies, Diwali rituals, and daily worship—this crimson pooja thali radiates outward from a crisp white Ganesha motif through layered golden-ochre and ivory folk patterns.',
+      'Made for Diwali, daily pooja, and family ceremonies. A white Ganesha motif sits at the centre, surrounded by ochre petals, diamond lattice, and ivory border lines.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -534,27 +533,27 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/ganesha-aipan-pooja-thali.jpeg',
-        alt: 'Hand-painted Shri Ganesha Aipan pooja thali on patterned red cloth',
+        alt: 'Hand-painted Shri Ganesha Aipan pooja thali on red cloth',
       },
     ],
   },
   {
     id: 'KAA-HD-003',
     slug: 'handpainted-kumaoni-aipan-kalash-lota',
-    name: 'Hand-Painted Kumaoni Aipan Kalash & Lota',
+    name: 'Hand-Painted Aipan Kalash & Lota',
     category: 'Home Decor',
     categorySlug: 'home-decor',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Available individually or as paired sets featuring Shri, Ganesha, Swastik, or Laxmi Paduka motifs.',
+      'Available singly or as matched pairs with Shri, Ganesha, Swastik, or Laxmi Paduka motifs.',
     shortDescription:
-      'Traditional ceremonial vessels hand-painted with Shri, Ganesha, Swastik, and Laxmi Paduka Aipan bands.',
+      'Ceremonial vessels hand-painted with Shri, Ganesha, Swastik, and Laxmi Paduka bands.',
     description:
-      'Each vessel is carefully hand-painted in layered crimson, white, and ochre geometric bands incorporating auspicious Kumaoni symbols—ideal for home mandirs, Griha Pravesh ceremonies, and heritage decor.',
+      'Red, white, and ochre bands hand-painted around traditional kalash vessels with auspicious Kumaoni symbols for mandirs, Griha Pravesh, and home display.',
     dimensions: null,
     materials: null,
     featured: false,
@@ -563,35 +562,35 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/aipan-shri-ganesha-kalash-courtyard.jpeg',
-        alt: 'Hand-painted Aipan Kalash vessel featuring Shri, Ganesha, and Laxmi Paduka in a village courtyard',
+        alt: 'Hand-painted Aipan kalash with Shri, Ganesha, and Laxmi Paduka in a courtyard',
       },
       {
         src: '/images/artwork/aipan-swastik-paduka-kalash-pair.jpeg',
-        alt: 'Pair of hand-painted Aipan Kalash pots with Swastik and Laxmi Paduka motifs',
+        alt: 'Pair of hand-painted Aipan kalash pots with Swastik and Laxmi Paduka',
       },
       {
         src: '/images/artwork/aipan-kalash-quartet-himalayas.jpeg',
-        alt: 'Four hand-painted Kumaoni Aipan Kalash vessels photographed against the Himalayas',
+        alt: 'Four hand-painted Aipan kalash vessels photographed against the Himalayas',
       },
     ],
   },
   {
     id: 'KAA-CG-002',
     slug: 'karwa-chauth-festive-aipan-thali-kalash-set',
-    name: 'Karwa Chauth & Festive Aipan Thali, Kalash & Channi Set',
-    category: 'Customised Gifts',
+    name: 'Karwa Chauth Thali, Kalash & Channi Set',
+    category: 'Gift Sets',
     categorySlug: 'customised-gifts',
     pricingType: 'request',
     price: null,
     startingPrice: null,
-    priceLabel: 'Price on Request',
+    priceLabel: 'Ask price on WhatsApp',
     customisable: true,
     customisationDetails:
-      'Customisable festive gift sets including coordinated thali, kalash, channi (sieve), and matching containers with names or gift notes.',
+      'Mix and match thali, kalash, channi sieve, and painted containers with names or gift notes.',
     shortDescription:
-      'Complete matching hand-painted Aipan thali, kalash lota, and channi sieve ensemble for festive gifting.',
+      'Matching hand-painted Aipan thali, kalash lota, and channi sieve set.',
     description:
-      'Designed for Karwa Chauth, weddings, and family celebrations, this coordinated handmade set unites matching crimson-and-ivory Aipan thalis, painted kalash pots, and hand-embellished sieves in one memorable keepsake.',
+      'A coordinated red-and-white set made for Karwa Chauth, weddings, and festive gifting, bringing together a painted pooja thali, kalash pot, and matching channi sieve.',
     dimensions: null,
     materials: null,
     featured: true,
@@ -600,15 +599,15 @@ export const PRODUCTS = [
     images: [
       {
         src: '/images/artwork/karwa-chauth-aipan-thali-set.jpeg',
-        alt: 'Complete Karwa Chauth hand-painted Aipan thali, kalash, and channi sieve set in the Himalayas',
+        alt: 'Karwa Chauth hand-painted Aipan thali, kalash, and channi set in the Himalayas',
       },
       {
         src: '/images/artwork/aipan-festive-containers-set.jpeg',
-        alt: 'Stacked hand-painted crimson and gold Aipan festive storage containers',
+        alt: 'Stacked hand-painted crimson and gold Aipan festive containers',
       },
       {
         src: '/images/artwork/aipan-kalash-quartet-himalayas.jpeg',
-        alt: 'Matching hand-painted Kumaoni Aipan kalash pots',
+        alt: 'Matching hand-painted Aipan kalash pots',
       },
     ],
   },

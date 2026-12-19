@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { Search } from 'lucide-react';
 import Seo from '../components/common/Seo';
 import ProductCard from '../components/common/ProductCard';
-import { AipanDivider } from '../components/common/AipanMotifs';
 import { BRAND } from '../data/brand';
 import { CATEGORIES } from '../data/categories';
 import { PRODUCTS } from '../data/products';
@@ -65,11 +64,11 @@ export default function ShopPage() {
   return (
     <>
       <Seo
-        title={activeCategoryObj ? activeCategoryObj.name : 'Shop Collection'}
+        title={activeCategoryObj ? activeCategoryObj.name : 'Shop'}
         description={
           activeCategoryObj
             ? activeCategoryObj.description
-            : 'Browse handmade Kumaoni Aipan artwork: personalised photo frames, traditional Aipan panels, devotional pieces, wall clocks, home decor, and customised gifts.'
+            : 'Browse hand-painted Aipan photo frames, wall clocks, pooja thalis, kalash pots, and gift sets made in Pithoragarh, Uttarakhand.'
         }
         path={shopPath}
         image={activeCategoryObj?.image}
@@ -77,44 +76,40 @@ export default function ShopPage() {
       />
 
       {/* Page Header */}
-      <section className="bg-[#FAF7F1] border-b border-[#C8A477]/45 py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#963A32] font-medium">
-            Handmade Catalogue
-          </p>
-          <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-semibold text-[#2D1F18]">
-            {activeCategoryObj ? activeCategoryObj.name : 'Explore Our Collection'}
+      <section className="bg-[#F6F1E7] border-b border-[#E2D7C6] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#231A15]">
+            {activeCategoryObj ? activeCategoryObj.name : 'All artwork'}
           </h1>
-          <p className="mt-3 max-w-2xl mx-auto text-base text-[#65483A] leading-relaxed">
+          <p className="mt-3 max-w-xl text-base text-[#5C493E] leading-relaxed">
             {activeCategoryObj
               ? activeCategoryObj.description
-              : 'Every piece is thoughtfully hand-painted in traditional Kumaoni Aipan style and can be ordered directly via WhatsApp.'}
+              : 'Every piece is painted by hand. Tap any item to view more photos or message us on WhatsApp for pricing and sizes.'}
           </p>
-          <AipanDivider className="mt-7" />
         </div>
       </section>
 
       {/* Filters & Grid */}
-      <section className="py-12 sm:py-16 bg-[#F5EFE3]">
+      <section className="py-10 sm:py-14 bg-[#FFFCF7]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Category Pills */}
           <div
             role="tablist"
             aria-label="Filter artwork by category"
-            className="flex flex-wrap items-center gap-2.5 pb-6 border-b border-[#C8A477]/35"
+            className="flex flex-wrap items-center gap-2 pb-6 border-b border-[#E2D7C6]"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeCategory === 'all'}
               onClick={() => handleCategoryChange('all')}
-              className={`px-4 py-2 text-xs uppercase tracking-[0.14em] font-medium border transition-colors cursor-pointer ${
+              className={`rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer ${
                 activeCategory === 'all'
-                  ? 'bg-[#963A32] text-white border-[#963A32]'
-                  : 'bg-white text-[#2D1F18] border-[#C8A477]/50 hover:border-[#963A32]'
+                  ? 'bg-[#231A15] text-[#FFFCF7] border-[#231A15]'
+                  : 'bg-[#F6F1E7] text-[#231A15] border-[#E2D7C6] hover:border-[#8F2D25]'
               }`}
             >
-              All Artwork ({PRODUCTS.length})
+              All ({PRODUCTS.length})
             </button>
 
             {CATEGORIES.map((category) => {
@@ -127,10 +122,10 @@ export default function ShopPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleCategoryChange(category.slug)}
-                  className={`px-4 py-2 text-xs uppercase tracking-[0.14em] font-medium border transition-colors cursor-pointer ${
+                  className={`rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#963A32] text-white border-[#963A32]'
-                      : 'bg-white text-[#2D1F18] border-[#C8A477]/50 hover:border-[#963A32]'
+                      ? 'bg-[#231A15] text-[#FFFCF7] border-[#231A15]'
+                      : 'bg-[#F6F1E7] text-[#231A15] border-[#E2D7C6] hover:border-[#8F2D25]'
                   }`}
                 >
                   {category.name} ({count})
@@ -141,55 +136,52 @@ export default function ShopPage() {
 
           {/* Search & Secondary Filters */}
           <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-            <div className="relative flex-1 max-w-md">
+            <div className="relative flex-1 max-w-sm">
               <Search
-                className="w-4 h-4 text-[#65483A] absolute left-3.5 top-1/2 -translate-y-1/2"
+                className="w-4 h-4 text-[#5C493E] absolute left-3.5 top-1/2 -translate-y-1/2"
                 aria-hidden="true"
               />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search artwork, frames, clocks..."
+                placeholder="Search frames, clocks, thalis..."
                 aria-label="Search products"
-                className="w-full bg-white border border-[#C8A477]/55 pl-10 pr-4 py-2.5 text-sm text-[#2D1F18] focus:border-[#963A32] focus:outline-none"
+                className="w-full rounded-full bg-[#F6F1E7] border border-[#E2D7C6] pl-10 pr-4 py-2.5 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center justify-between sm:justify-end gap-4">
-              <label className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-[#2D1F18] cursor-pointer select-none">
+            <div className="flex items-center justify-between sm:justify-end gap-5">
+              <label className="inline-flex items-center gap-2 text-sm text-[#231A15] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={onlyCustomisable}
                   onChange={(e) => setOnlyCustomisable(e.target.checked)}
-                  className="h-4 w-4 accent-[#963A32]"
+                  className="h-4 w-4 accent-[#8F2D25]"
                 />
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#963A32]" aria-hidden="true" />
-                <span>Customisable Only</span>
+                <span>Customisable only</span>
               </label>
 
-              <span className="text-xs text-[#65483A]">
-                Showing {filteredProducts.length}{' '}
-                {filteredProducts.length === 1 ? 'piece' : 'pieces'}
+              <span className="text-sm text-[#5C493E]">
+                {filteredProducts.length} {filteredProducts.length === 1 ? 'piece' : 'pieces'}
               </span>
             </div>
           </div>
 
           {/* Product Grid */}
           {filteredProducts.length > 0 ? (
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
           ) : (
-            <div className="mt-12 bg-white border border-[#C8A477]/50 p-10 text-center max-w-xl mx-auto">
-              <p className="font-serif text-2xl font-semibold text-[#2D1F18]">
-                No matching pieces found
+            <div className="mt-14 py-12 text-center max-w-md mx-auto">
+              <p className="font-serif text-2xl font-medium text-[#231A15]">
+                No matching pieces
               </p>
-              <p className="mt-2 text-sm text-[#65483A]">
-                Try clearing your filters or commission a bespoke Aipan creation tailored to your
-                needs.
+              <p className="mt-2 text-sm text-[#5C493E]">
+                Try clearing the search or ask us to paint something custom.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button
@@ -199,40 +191,36 @@ export default function ShopPage() {
                     setSearchQuery('');
                     setOnlyCustomisable(false);
                   }}
-                  className="border border-[#65483A]/40 px-5 py-2.5 text-xs uppercase tracking-[0.14em] text-[#2D1F18] hover:border-[#963A32] cursor-pointer"
+                  className="rounded-full border border-[#231A15]/30 px-5 py-2.5 text-sm font-medium text-[#231A15] hover:border-[#8F2D25] cursor-pointer"
                 >
-                  Reset Filters
+                  Reset filters
                 </button>
                 <Link
                   to="/custom-order"
-                  className="inline-flex items-center gap-1.5 bg-[#963A32] px-5 py-2.5 text-xs uppercase tracking-[0.14em] text-white hover:bg-[#782B24]"
+                  className="rounded-full bg-[#8F2D25] px-5 py-2.5 text-sm font-medium text-[#FFFCF7] hover:bg-[#71211B]"
                 >
-                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Request Custom Piece</span>
+                  Custom order
                 </Link>
               </div>
             </div>
           )}
 
-          {/* Custom Commission Banner */}
-          <div className="mt-16 bg-white border border-[#C8A477]/55 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          {/* Custom Commission Note */}
+          <div className="mt-18 pt-10 border-t border-[#E2D7C6] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-[#963A32] font-medium">
-                Bespoke Creations
-              </p>
-              <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-semibold text-[#2D1F18]">
-                Looking for a Specific Size, Name, or Gift Theme?
+              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#231A15]">
+                Need a different size, name, or photo?
               </h2>
-              <p className="mt-2 text-sm text-[#65483A] max-w-2xl">
-                Share your ideas through our custom order form and collaborate with us directly on
+              <p className="mt-1.5 text-sm sm:text-base text-[#5C493E] max-w-xl">
+                Send your details through the custom order form and we will reply directly on
                 WhatsApp.
               </p>
             </div>
             <Link
               to="/custom-order"
-              className="shrink-0 bg-[#963A32] px-6 py-3.5 text-xs uppercase tracking-[0.15em] font-medium text-white hover:bg-[#782B24] transition-colors"
+              className="shrink-0 rounded-full bg-[#8F2D25] px-6 py-3 text-sm font-medium text-[#FFFCF7] hover:bg-[#71211B] transition-colors"
             >
-              Customise Your Artwork
+              Start a custom order
             </Link>
           </div>
         </div>

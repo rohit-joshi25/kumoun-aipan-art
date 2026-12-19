@@ -1,15 +1,13 @@
 /**
- * Product categories supported by Kumoun Aipan Art.
- * Uses supplied artwork photography wherever available.
+ * Product categories for Kumoun Aipan Art.
  */
 export const CATEGORIES = [
   {
     id: 'personalised-photo-frames',
     slug: 'personalised-photo-frames',
-    name: 'Personalised Photo Frames',
+    name: 'Photo Frames',
     shortTitle: 'Photo Frames',
-    description:
-      'Hand-painted Aipan borders surrounding cherished portraits, family milestones, and devotional memories.',
+    description: 'Family photos, baby milestones, and portraits framed with hand-painted Aipan borders.',
     motif: 'frame-chauk',
     image: '/images/artwork/newborn-milestone-aipan-frame.jpeg',
     webp: null,
@@ -17,10 +15,9 @@ export const CATEGORIES = [
   {
     id: 'traditional-aipan-artwork',
     slug: 'traditional-aipan-artwork',
-    name: 'Traditional Aipan Artwork',
+    name: 'Traditional Aipan',
     shortTitle: 'Traditional Art',
-    description:
-      'Classic Kumaoni sacred geometry painted in geru red and crisp rice-paste white motifs for walls and thresholds.',
+    description: 'Classic red-and-white Kumaoni patterns, peacock mandalas, and framed wall paintings.',
     motif: 'traditional-chauk',
     image: '/images/artwork/peacock-mandala-aipan-art.jpeg',
     webp: null,
@@ -28,10 +25,9 @@ export const CATEGORIES = [
   {
     id: 'devotional-artwork',
     slug: 'devotional-artwork',
-    name: 'Devotional Artwork',
+    name: 'Devotional & Pooja',
     shortTitle: 'Devotional',
-    description:
-      'Auspicious Om, Ganesha, Laxmi Paduka, and sacred temple-inspired pieces crafted for home mandirs.',
+    description: 'Om, Ganesha, Laxmi Paduka, temple frames, and painted pooja thalis for home mandirs.',
     motif: 'devotional-lotus',
     image: '/images/artwork/triple-sacred-editorial-wall.jpeg',
     webp: null,
@@ -39,10 +35,9 @@ export const CATEGORIES = [
   {
     id: 'aipan-wall-clocks',
     slug: 'aipan-wall-clocks',
-    name: 'Aipan Wall Clocks',
+    name: 'Wall Clocks',
     shortTitle: 'Wall Clocks',
-    description:
-      'Hand-painted crimson wall clocks bordered by fine Kumaoni Aipan patterns and metallic gear dials.',
+    description: 'Crimson wall clocks hand-painted along the dial rim and edges with Aipan borders.',
     motif: 'wall-clock',
     image: '/images/artwork/aipan-gear-clock-living-room.jpeg',
     webp: null,
@@ -52,8 +47,7 @@ export const CATEGORIES = [
     slug: 'home-decor',
     name: 'Home Decor',
     shortTitle: 'Home Decor',
-    description:
-      'Framed statement wall panels and mirror-work Aipan pieces that bring warmth and Kumaoni heritage indoors.',
+    description: 'Mirror-work wall panels, tabletop frames, and painted kalash pots for living spaces.',
     motif: 'home-decor',
     image: '/images/artwork/om-ganesha-dual-wall-interior.jpeg',
     webp: null,
@@ -61,12 +55,11 @@ export const CATEGORIES = [
   {
     id: 'customised-gifts',
     slug: 'customised-gifts',
-    name: 'Customised Gifts',
-    shortTitle: 'Custom Gifts',
-    description:
-      'Thoughtful handmade keepsakes tailored with portraits, names, and auspicious motifs for weddings and housewarmings.',
+    name: 'Gift Sets',
+    shortTitle: 'Gift Sets',
+    description: 'Matching thali, kalash, and frame sets for weddings, housewarmings, and Karwa Chauth.',
     motif: 'custom-gift',
-    image: '/images/artwork/neem-karoli-baba-photo-frame.jpeg',
+    image: '/images/artwork/karwa-chauth-aipan-thali-set.jpeg',
     webp: null,
   },
 ];

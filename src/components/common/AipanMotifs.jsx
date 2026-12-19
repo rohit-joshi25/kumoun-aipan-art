@@ -38,44 +38,95 @@ export function FacebookIcon({ className = 'w-4 h-4' }) {
 }
 
 /**
- * Refined text-based wordmark with a delicate Kumaoni Chauk diamond accent.
+ * Handcrafted-style Kumaoni Ashtadal Kamal (8-petal lotus) Aipan emblem.
+ */
+export function AipanLogoMark({ className = 'h-10 w-10' }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Geru-red square tile */}
+      <rect width="48" height="48" rx="10" fill="#8F2D25" />
+      <rect
+        x="3.5"
+        y="3.5"
+        width="41"
+        height="41"
+        rx="7.5"
+        stroke="#FFFCF7"
+        strokeOpacity="0.4"
+        strokeWidth="1"
+      />
+
+      {/* Corner biswar rice-paste dots */}
+      <circle cx="9.2" cy="9.2" r="1.25" fill="#FFFCF7" fillOpacity="0.85" />
+      <circle cx="38.8" cy="9.2" r="1.25" fill="#FFFCF7" fillOpacity="0.85" />
+      <circle cx="9.2" cy="38.8" r="1.25" fill="#FFFCF7" fillOpacity="0.85" />
+      <circle cx="38.8" cy="38.8" r="1.25" fill="#FFFCF7" fillOpacity="0.85" />
+
+      {/* 4 diagonal lotus petals (back layer) */}
+      {[45, 135, 225, 315].map((deg) => (
+        <g key={deg} transform={`rotate(${deg} 24 24)`}>
+          <path
+            d="M24 10.5C27.2 14 27.2 17.8 24 20.6C20.8 17.8 20.8 14 24 10.5Z"
+            fill="#FFFCF7"
+            fillOpacity="0.18"
+            stroke="#FFFCF7"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        </g>
+      ))}
+
+      {/* 4 cardinal lotus petals (front layer) */}
+      {[0, 90, 180, 270].map((deg) => (
+        <g key={deg} transform={`rotate(${deg} 24 24)`}>
+          <path
+            d="M24 7.8C28 12.2 28 16.8 24 20.4C20 16.8 20 12.2 24 7.8Z"
+            fill="#8F2D25"
+            stroke="#FFFCF7"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+          <circle cx="24" cy="14.2" r="1" fill="#FFFCF7" fillOpacity="0.9" />
+        </g>
+      ))}
+
+      {/* Center bindi medallion */}
+      <circle cx="24" cy="24" r="4.6" fill="#8F2D25" stroke="#FFFCF7" strokeWidth="1.3" />
+      <circle cx="24" cy="24" r="1.8" fill="#FFFCF7" />
+    </svg>
+  );
+}
+
+/**
+ * Stacked studio logo lockup with the Kumaoni Aipan lotus emblem.
  */
 export function AipanWordmark({ inverted = false, showTagline = false, size = 'md' }) {
-  const textColor = inverted ? 'text-[#F5EFE3]' : 'text-[#2D1F18]';
-  const accentColor = inverted ? '#C8A477' : '#963A32';
-  const taglineColor = inverted ? 'text-[#F5EFE3]/80' : 'text-[#65483A]';
-  const sizeClass =
-    size === 'lg'
-      ? 'text-xl sm:text-2xl tracking-[0.22em]'
-      : 'text-base sm:text-lg tracking-[0.2em]';
+  const titleColor = inverted ? 'text-[#FFFCF7]' : 'text-[#231A15]';
+  const subColor = inverted ? 'text-[#E2D7C6]' : 'text-[#8F2D25]';
+  const taglineColor = inverted ? 'text-[#F6F1E7]/70' : 'text-[#5C493E]';
+  const iconSize = size === 'lg' ? 'h-12 w-12' : 'h-10 w-10';
+  const titleSize = size === 'lg' ? 'text-2xl' : 'text-[1.3rem]';
 
   return (
-    <span className="inline-flex flex-col items-start leading-none select-none">
-      <span className={`inline-flex items-center gap-2.5 font-serif font-semibold uppercase ${sizeClass} ${textColor}`}>
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          className="shrink-0"
-        >
-          <path
-            d="M12 2L22 12L12 22L2 12L12 2Z"
-            stroke={accentColor}
-            strokeWidth="1.5"
-          />
-          <path
-            d="M12 6.5L17.5 12L12 17.5L6.5 12L12 6.5Z"
-            stroke="#C8A477"
-            strokeWidth="1.1"
-          />
-          <circle cx="12" cy="12" r="2" fill={accentColor} />
-        </svg>
-        <span>{BRAND.wordmark}</span>
+    <span className="inline-flex flex-col items-start select-none">
+      <span className="inline-flex items-center gap-2.5 sm:gap-3">
+        <AipanLogoMark className={`${iconSize} shrink-0`} />
+        <span className="flex flex-col leading-none">
+          <span className={`font-serif font-semibold tracking-tight ${titleSize} ${titleColor}`}>
+            Kumoun
+          </span>
+          <span className={`mt-1 text-[11px] font-medium uppercase tracking-[0.2em] ${subColor}`}>
+            Aipan Art
+          </span>
+        </span>
       </span>
       {showTagline && (
-        <span className={`mt-1.5 pl-7 text-[11px] tracking-[0.14em] uppercase ${taglineColor}`}>
+        <span className={`mt-2.5 text-xs ${taglineColor}`}>
           {BRAND.tagline}
         </span>
       )}
@@ -84,34 +135,25 @@ export function AipanWordmark({ inverted = false, showTagline = false, size = 'm
 }
 
 /**
- * Subtle traditional Aipan-inspired horizontal divider.
+ * Minimal three-dot separator inspired by Aipan dotwork.
  */
 export function AipanDivider({ className = '', tone = 'dark' }) {
-  const stroke = tone === 'light' ? '#F5EFE3' : '#963A32';
-  const gold = '#C8A477';
+  const dot = tone === 'light' ? 'bg-[#F6F1E7]/60' : 'bg-[#8F2D25]/65';
+  const line = tone === 'light' ? 'bg-[#F6F1E7]/20' : 'bg-[#E2D7C6]';
 
   return (
-    <div className={`flex items-center justify-center gap-3 ${className}`} aria-hidden="true">
-      <span className="h-px flex-1 max-w-28 bg-[#C8A477]/50" />
-      <svg width="88" height="18" viewBox="0 0 88 18" fill="none">
-        <circle cx="8" cy="9" r="1.5" fill={gold} />
-        <circle cx="18" cy="9" r="1.5" fill={stroke} opacity="0.7" />
-        <path d="M28 9L34 4L40 9L34 14L28 9Z" stroke={gold} strokeWidth="1.1" />
-        <path d="M44 2L51 9L44 16L37 9L44 2Z" stroke={stroke} strokeWidth="1.3" />
-        <circle cx="44" cy="9" r="2" fill={stroke} />
-        <path d="M48 9L54 4L60 9L54 14L48 9Z" stroke={gold} strokeWidth="1.1" />
-        <circle cx="70" cy="9" r="1.5" fill={stroke} opacity="0.7" />
-        <circle cx="80" cy="9" r="1.5" fill={gold} />
-      </svg>
-      <span className="h-px flex-1 max-w-28 bg-[#C8A477]/50" />
+    <div className={`flex items-center justify-center gap-2.5 ${className}`} aria-hidden="true">
+      <span className={`h-px flex-1 max-w-20 ${line}`} />
+      <span className={`h-1 w-1 rounded-full ${dot}`} />
+      <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
+      <span className={`h-1 w-1 rounded-full ${dot}`} />
+      <span className={`h-px flex-1 max-w-20 ${line}`} />
     </div>
   );
 }
 
 /**
- * Traditional geometric Kumaoni Aipan vector artwork composition.
- * Used as an authentic traditional pattern surface when studio photography
- * has not yet been supplied in the catalogue.
+ * Fallback geometric Aipan composition used only if an image file fails to load.
  */
 export function AipanArtworkFrame({
   motif = 'traditional-chauk',
@@ -121,120 +163,37 @@ export function AipanArtworkFrame({
 }) {
   return (
     <div
-      className={`relative w-full h-full overflow-hidden aipan-geru-surface flex flex-col items-center justify-center p-5 text-[#F5EFE3] ${className}`}
+      className={`relative w-full h-full overflow-hidden aipan-geru-surface flex flex-col items-center justify-center p-5 text-[#FFFCF7] ${className}`}
     >
-      {/* Double Biswar-inspired inner border */}
-      <div className="pointer-events-none absolute inset-3 border border-[#F5EFE3]/45" />
-      <div className="pointer-events-none absolute inset-4.5 border border-dashed border-[#C8A477]/65" />
-
-      {/* Corner dots */}
-      <span className="pointer-events-none absolute top-2 left-2 h-1.5 w-1.5 rounded-full bg-[#F5EFE3]/80" />
-      <span className="pointer-events-none absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#F5EFE3]/80" />
-      <span className="pointer-events-none absolute bottom-2 left-2 h-1.5 w-1.5 rounded-full bg-[#F5EFE3]/80" />
-      <span className="pointer-events-none absolute bottom-2 right-2 h-1.5 w-1.5 rounded-full bg-[#F5EFE3]/80" />
-
-      {/* Central motif SVG */}
+      <div className="pointer-events-none absolute inset-3 border border-[#FFFCF7]/40" />
       <svg
         viewBox="0 0 200 200"
-        className={`${compact ? 'w-32 h-32' : 'w-44 h-44 sm:w-52 sm:h-52'} drop-shadow-sm`}
+        className={`${compact ? 'w-28 h-28' : 'w-40 h-40 sm:w-48 sm:h-48'}`}
         fill="none"
         aria-hidden="true"
       >
-        {/* Outer scalloped ring */}
-        <circle cx="100" cy="100" r="82" stroke="#F5EFE3" strokeWidth="1.5" strokeOpacity="0.85" />
-        <circle cx="100" cy="100" r="74" stroke="#C8A477" strokeWidth="1" strokeDasharray="3 4" />
+        <circle cx="100" cy="100" r="80" stroke="#FFFCF7" strokeWidth="1.5" strokeOpacity="0.8" />
+        <circle cx="100" cy="100" r="70" stroke="#FFFCF7" strokeWidth="1" strokeDasharray="3 5" strokeOpacity="0.55" />
 
-        {motif === 'frame-chauk' && (
+        {motif === 'wall-clock' ? (
           <>
-            <rect x="44" y="44" width="112" height="112" stroke="#F5EFE3" strokeWidth="2" />
-            <rect x="56" y="56" width="88" height="88" stroke="#F5EFE3" strokeWidth="1.2" strokeOpacity="0.85" />
-            <rect x="68" y="68" width="64" height="64" fill="#F5EFE3" fillOpacity="0.1" stroke="#C8A477" strokeWidth="1.4" />
-            <path d="M100 32L106 44H94L100 32Z" fill="#F5EFE3" />
-            <path d="M100 168L106 156H94L100 168Z" fill="#F5EFE3" />
-            <path d="M32 100L44 94V106L32 100Z" fill="#F5EFE3" />
-            <path d="M168 100L156 94V106L168 100Z" fill="#F5EFE3" />
-            <circle cx="100" cy="100" r="10" stroke="#F5EFE3" strokeWidth="1.5" />
-            <circle cx="100" cy="100" r="3" fill="#C8A477" />
+            <circle cx="100" cy="100" r="56" stroke="#FFFCF7" strokeWidth="1.8" />
+            <line x1="100" y1="100" x2="100" y2="66" stroke="#FFFCF7" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="100" y1="100" x2="128" y2="112" stroke="#FFFCF7" strokeWidth="1.8" strokeLinecap="round" />
+            <circle cx="100" cy="100" r="4" fill="#FFFCF7" />
           </>
-        )}
-
-        {motif === 'wall-clock' && (
+        ) : (
           <>
-            <circle cx="100" cy="100" r="62" stroke="#F5EFE3" strokeWidth="2" />
-            <circle cx="100" cy="100" r="48" stroke="#C8A477" strokeWidth="1.2" />
-            {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
-              <circle
-                key={deg}
-                cx={100 + 55 * Math.cos((deg * Math.PI) / 180)}
-                cy={100 + 55 * Math.sin((deg * Math.PI) / 180)}
-                r={deg % 90 === 0 ? 3 : 1.7}
-                fill="#F5EFE3"
-              />
-            ))}
-            <line x1="100" y1="100" x2="100" y2="66" stroke="#F5EFE3" strokeWidth="2.4" strokeLinecap="round" />
-            <line x1="100" y1="100" x2="128" y2="112" stroke="#C8A477" strokeWidth="2" strokeLinecap="round" />
-            <circle cx="100" cy="100" r="4.5" fill="#F5EFE3" />
-          </>
-        )}
-
-        {motif === 'devotional-lotus' && (
-          <>
-            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-              <g key={deg} transform={`rotate(${deg} 100 100)`}>
-                <path
-                  d="M100 38C108 55 110 72 100 84C90 72 92 55 100 38Z"
-                  stroke="#F5EFE3"
-                  strokeWidth="1.6"
-                  fill="#F5EFE3"
-                  fillOpacity="0.1"
-                />
-              </g>
-            ))}
-            <path d="M100 72L128 100L100 128L72 100L100 72Z" stroke="#C8A477" strokeWidth="1.5" />
-            <circle cx="100" cy="100" r="14" stroke="#F5EFE3" strokeWidth="1.8" />
-            <circle cx="100" cy="100" r="4.5" fill="#F5EFE3" />
-          </>
-        )}
-
-        {motif === 'home-decor' && (
-          <>
-            <path d="M38 100L100 38L162 100L100 162L38 100Z" stroke="#F5EFE3" strokeWidth="1.8" />
-            <rect x="64" y="64" width="72" height="72" stroke="#F5EFE3" strokeWidth="1.5" />
-            <path d="M100 50L150 100L100 150L50 100L100 50Z" stroke="#C8A477" strokeWidth="1.3" />
-            <circle cx="100" cy="100" r="16" stroke="#F5EFE3" strokeWidth="1.6" />
-            <circle cx="100" cy="100" r="4" fill="#F5EFE3" />
-          </>
-        )}
-
-        {motif === 'custom-gift' && (
-          <>
-            <rect x="52" y="52" width="96" height="96" rx="10" stroke="#F5EFE3" strokeWidth="1.8" />
-            <path d="M52 100H148M100 52V148" stroke="#C8A477" strokeWidth="1.4" />
-            <circle cx="100" cy="100" r="22" fill="#963A32" stroke="#F5EFE3" strokeWidth="1.8" />
-            <path d="M100 84L116 100L100 116L84 100L100 84Z" stroke="#F5EFE3" strokeWidth="1.4" />
-            <circle cx="100" cy="100" r="3.5" fill="#C8A477" />
-          </>
-        )}
-
-        {(motif === 'traditional-chauk' || motif === 'hero-mandala') && (
-          <>
-            <path d="M100 30L170 100L100 170L30 100L100 30Z" stroke="#F5EFE3" strokeWidth="1.7" />
-            <rect x="51" y="51" width="98" height="98" stroke="#F5EFE3" strokeWidth="1.5" />
-            <path d="M100 51L149 100L100 149L51 100L100 51Z" stroke="#C8A477" strokeWidth="1.4" />
-            <circle cx="100" cy="100" r="26" stroke="#F5EFE3" strokeWidth="1.6" />
-            {[0, 90, 180, 270].map((deg) => (
-              <g key={deg} transform={`rotate(${deg} 100 100)`}>
-                <circle cx="100" cy="39" r="3" fill="#F5EFE3" />
-                <circle cx="100" cy="63" r="2.2" fill="#C8A477" />
-              </g>
-            ))}
-            <circle cx="100" cy="100" r="6" fill="#F5EFE3" />
+            <path d="M100 34L166 100L100 166L34 100L100 34Z" stroke="#FFFCF7" strokeWidth="1.6" />
+            <rect x="56" y="56" width="88" height="88" stroke="#FFFCF7" strokeWidth="1.4" strokeOpacity="0.85" />
+            <circle cx="100" cy="100" r="22" stroke="#FFFCF7" strokeWidth="1.5" />
+            <circle cx="100" cy="100" r="5" fill="#FFFCF7" />
           </>
         )}
       </svg>
 
       {label && (
-        <span className="mt-3 text-center text-[11px] uppercase tracking-[0.18em] text-[#F5EFE3]/85 font-medium max-w-[90%]">
+        <span className="mt-3 text-center text-xs text-[#FFFCF7]/85 max-w-[90%]">
           {label}
         </span>
       )}

@@ -8,27 +8,26 @@ export default function NotFoundPage() {
     <>
       <Seo title="Page Not Found" path="/404" />
       <section className="py-24 px-4 text-center max-w-xl mx-auto">
-        <p className="text-xs uppercase tracking-[0.22em] text-[#963A32] font-medium">404</p>
-        <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-semibold text-[#2D1F18]">
-          Page Not Found
+        <p className="text-sm text-[#8F2D25] font-medium">404</p>
+        <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-medium text-[#231A15]">
+          Page not found
         </h1>
-        <p className="mt-3 text-base text-[#65483A]">
-          The page you requested does not exist. Explore our handmade Kumaoni Aipan collection
-          instead.
+        <p className="mt-3 text-base text-[#5C493E]">
+          That link doesn&apos;t exist. Head back home or browse the artwork.
         </p>
-        <div className="mt-7 flex justify-center gap-3">
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 bg-[#963A32] px-6 py-3 text-xs uppercase tracking-[0.15em] font-medium text-white hover:bg-[#782B24]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#8F2D25] px-6 py-3 text-sm font-medium text-[#FFFCF7] hover:bg-[#71211B]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to Home</span>
+            <span>Home</span>
           </Link>
           <Link
             to="/shop"
-            className="inline-flex items-center border border-[#65483A]/45 bg-white px-6 py-3 text-xs uppercase tracking-[0.15em] font-medium text-[#2D1F18] hover:border-[#963A32]"
+            className="inline-flex items-center rounded-full border border-[#231A15]/30 px-6 py-3 text-sm font-medium text-[#231A15] hover:border-[#8F2D25]"
           >
-            Shop Collection
+            Browse shop
           </Link>
         </div>
       </section>

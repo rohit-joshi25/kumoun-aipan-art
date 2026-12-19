@@ -1,14 +1,20 @@
 /**
- * Centralised brand configuration for Kumoun Aipan Art.
+ * Brand settings for Kumoun Aipan Art.
  * Update contact details, WhatsApp number, and social links here.
  */
 export const BRAND = {
   name: 'Kumoun Aipan Art',
-  wordmark: 'KUMOUN AIPAN ART',
-  tagline: 'Where Tradition Meets Creativity.',
+  wordmark: 'Kumoun Aipan Art',
+  tagline: 'Handmade in Pithoragarh, Uttarakhand',
   region: 'Aincholi, Pithoragarh, Uttarakhand 262530, India',
-  announcement:
-    'Handcrafted Kumaoni Aipan Artwork • Customised Frames & Bespoke Orders Open via WhatsApp',
+  announcement: 'Hand-painted to order in Pithoragarh · Direct WhatsApp orders open',
+  marqueeItems: [
+    'Pan-India Delivery',
+    'Genuine Prices',
+    'International Shipping Available',
+    'Hand-painted in Pithoragarh, Uttarakhand',
+    'Custom Orders on WhatsApp',
+  ],
   whatsappNumber: '917876516970',
   whatsappDisplay: '+91 78765 16970',
   email: 'rohitjoshi2899@gmail.com',

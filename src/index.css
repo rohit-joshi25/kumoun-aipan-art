@@ -1,47 +1,74 @@
 @import "tailwindcss";
 
 @theme {
-  --color-aipan-red: #963A32;
-  --color-aipan-red-dark: #782B24;
-  --color-warm-ivory: #F5EFE3;
-  --color-ivory-soft: #FAF7F1;
-  --color-muted-gold: #C8A477;
-  --color-earth-brown: #65483A;
-  --color-ink-brown: #2D1F18;
+  --color-aipan-red: #8F2D25;
+  --color-aipan-red-dark: #71211B;
+  --color-warm-ivory: #F6F1E7;
+  --color-ivory-soft: #FFFCF7;
+  --color-paper-line: #E2D7C6;
+  --color-muted-gold: #B68F5E;
+  --color-earth-brown: #5C493E;
+  --color-ink-brown: #231A15;
 
-  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Hind", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #F5EFE3;
-    color: #2D1F18;
+    background-color: #F6F1E7;
+    color: #231A15;
   }
 
   h1, h2, h3, h4, .font-editorial {
     font-family: var(--font-serif);
+    font-optical-sizing: auto;
   }
 
   :focus-visible {
-    outline: 2px solid #963A32;
+    outline: 2px solid #8F2D25;
     outline-offset: 2px;
   }
 }
 
-/* Subtle traditional Aipan-inspired vertical Vasudhara border texture */
-.aipan-dot-divider {
-  background-image: radial-gradient(#C8A477 1.25px, transparent 1.25px);
-  background-size: 12px 12px;
+.aipan-geru-surface {
+  background-color: #8F2D25;
+  background-image:
+    radial-gradient(rgba(255, 252, 247, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-.aipan-geru-surface {
-  background-color: #963A32;
-  background-image:
-    radial-gradient(rgba(245, 239, 227, 0.08) 1px, transparent 1px),
-    radial-gradient(rgba(45, 31, 24, 0.12) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: 0 0, 12px 12px;
+.aipan-paper-grain {
+  background-color: #F6F1E7;
+  background-image: radial-gradient(rgba(35, 26, 21, 0.03) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.aipan-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 55s linear infinite;
+}
+
+.aipan-marquee:hover .aipan-marquee-track,
+.aipan-marquee:focus-within .aipan-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aipan-marquee-track {
+    animation: none;
+  }
 }

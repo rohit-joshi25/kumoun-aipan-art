@@ -37,7 +37,7 @@ export function getProductPriceText(product) {
   if (!mode && startingFormatted) {
     return `Starting from ${startingFormatted}`;
   }
-  return product?.priceLabel || 'Price on Request';
+  return product?.priceLabel || 'Ask price on WhatsApp';
 }
 
 /**

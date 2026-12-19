@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Check, Copy, MessageCircle, Sparkles } from 'lucide-react';
+import { Check, Copy, MessageCircle } from 'lucide-react';
 import Seo from '../components/common/Seo';
-import { AipanDivider } from '../components/common/AipanMotifs';
 import { CATEGORIES } from '../data/categories';
 import { buildCustomOrderWhatsAppUrl } from '../utils/whatsapp';
 
@@ -31,13 +30,13 @@ export default function CustomOrderPage() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const summaryText = `Custom Order Enquiry — Kumoun Aipan Art
+  const summaryText = `Custom Order Enquiry - Kumoun Aipan Art
 Name: ${form.customerName}
 WhatsApp: ${form.whatsappNumber}
 Product Type: ${form.productType}
 Preferred Size: ${form.preferredSize || 'Open to suggestions'}
-Customisation Requirements: ${form.customisationRequirements}
-Message: ${form.message || 'N/A'}`;
+Details: ${form.customisationRequirements}
+Notes: ${form.message || 'N/A'}`;
 
   const handleCopy = async () => {
     try {
@@ -52,220 +51,196 @@ Message: ${form.message || 'N/A'}`;
   return (
     <>
       <Seo
-        title="Custom Order Enquiry"
-        description="Commission personalised Kumaoni Aipan artwork: custom photo frames, welcome nameplates, devotional pieces, and bespoke gifts via WhatsApp."
+        title="Custom Orders"
+        description="Request a custom hand-painted Aipan photo frame, nameplate, pooja thali, or gift set via WhatsApp."
         path="/custom-order"
       />
 
-      <section className="bg-[#FAF7F1] border-b border-[#C8A477]/45 py-14 sm:py-18">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs uppercase tracking-[0.22em] text-[#963A32] font-medium">
-            Bespoke Commissions
-          </p>
-          <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-semibold text-[#2D1F18]">
-            Customise Your Aipan Artwork
+      <section className="bg-[#F6F1E7] border-b border-[#E2D7C6] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#231A15]">
+            Custom orders
           </h1>
-          <p className="mt-3 text-base text-[#65483A] leading-relaxed max-w-2xl mx-auto">
-            Share your occasion, preferred product type, and customisation details. Your enquiry
-            opens directly in WhatsApp so we can discuss motifs, sizing, and timelines with you.
+          <p className="mt-3 max-w-xl text-base text-[#5C493E] leading-relaxed">
+            Tell us what you want painted. Submitting opens WhatsApp with your details filled in so
+            we can confirm price, design, and making time.
           </p>
-          <AipanDivider className="mt-7" />
         </div>
       </section>
 
-      <section className="bg-[#F5EFE3] py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Enquiry Form */}
-            <div className="lg:col-span-8 bg-white border border-[#C8A477]/55 p-6 sm:p-10">
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label
-                      htmlFor="customerName"
-                      className="block text-xs uppercase tracking-[0.14em] text-[#65483A] mb-1.5"
-                    >
-                      Customer Name *
-                    </label>
-                    <input
-                      id="customerName"
-                      name="customerName"
-                      type="text"
-                      required
-                      value={form.customerName}
-                      onChange={handleChange}
-                      placeholder="Your full name"
-                      className="w-full bg-[#FAF7F1] border border-[#C8A477]/60 px-4 py-3 text-sm text-[#2D1F18] focus:border-[#963A32] focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="whatsappNumber"
-                      className="block text-xs uppercase tracking-[0.14em] text-[#65483A] mb-1.5"
-                    >
-                      WhatsApp Number *
-                    </label>
-                    <input
-                      id="whatsappNumber"
-                      name="whatsappNumber"
-                      type="tel"
-                      required
-                      value={form.whatsappNumber}
-                      onChange={handleChange}
-                      placeholder="+91 98XXX XXXXX"
-                      className="w-full bg-[#FAF7F1] border border-[#C8A477]/60 px-4 py-3 text-sm text-[#2D1F18] focus:border-[#963A32] focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label
-                      htmlFor="productType"
-                      className="block text-xs uppercase tracking-[0.14em] text-[#65483A] mb-1.5"
-                    >
-                      Product Type *
-                    </label>
-                    <select
-                      id="productType"
-                      name="productType"
-                      required
-                      value={form.productType}
-                      onChange={handleChange}
-                      className="w-full bg-[#FAF7F1] border border-[#C8A477]/60 px-4 py-3 text-sm text-[#2D1F18] focus:border-[#963A32] focus:outline-none"
-                    >
-                      {CATEGORIES.map((cat) => (
-                        <option key={cat.id} value={cat.name}>
-                          {cat.name}
-                        </option>
-                      ))}
-                      <option value="Other Bespoke Aipan Piece">Other Bespoke Aipan Piece</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="preferredSize"
-                      className="block text-xs uppercase tracking-[0.14em] text-[#65483A] mb-1.5"
-                    >
-                      Preferred Size
-                    </label>
-                    <input
-                      id="preferredSize"
-                      name="preferredSize"
-                      type="text"
-                      value={form.preferredSize}
-                      onChange={handleChange}
-                      placeholder="e.g. 12x16 inches, A4, or open to advice"
-                      className="w-full bg-[#FAF7F1] border border-[#C8A477]/60 px-4 py-3 text-sm text-[#2D1F18] focus:border-[#963A32] focus:outline-none"
-                    />
-                  </div>
-                </div>
-
+      <section className="bg-[#FFFCF7] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label
-                    htmlFor="customisationRequirements"
-                    className="block text-xs uppercase tracking-[0.14em] text-[#65483A] mb-1.5"
-                  >
-                    Customisation Requirements *
+                  <label htmlFor="customerName" className="block text-sm text-[#231A15] mb-1.5">
+                    Your name *
                   </label>
-                  <textarea
-                    id="customisationRequirements"
-                    name="customisationRequirements"
+                  <input
+                    id="customerName"
+                    name="customerName"
+                    type="text"
                     required
-                    rows={3}
-                    value={form.customisationRequirements}
+                    value={form.customerName}
                     onChange={handleChange}
-                    placeholder="Share names, dates, blessings, motif preferences (e.g. Laxmi Chauk, Ashtadal Kamal), or photo frame details..."
-                    className="w-full bg-[#FAF7F1] border border-[#C8A477]/60 px-4 py-3 text-sm text-[#2D1F18] focus:border-[#963A32] focus:outline-none"
+                    placeholder="Full name"
+                    className="w-full rounded-sm bg-[#F6F1E7] border border-[#E2D7C6] px-4 py-3 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-xs uppercase tracking-[0.14em] text-[#65483A] mb-1.5"
-                  >
-                    Message / Occasion Timeline
+                  <label htmlFor="whatsappNumber" className="block text-sm text-[#231A15] mb-1.5">
+                    WhatsApp number *
                   </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={3}
-                    value={form.message}
+                  <input
+                    id="whatsappNumber"
+                    name="whatsappNumber"
+                    type="tel"
+                    required
+                    value={form.whatsappNumber}
                     onChange={handleChange}
-                    placeholder="Target delivery date, occasion (wedding, housewarming, Diwali), or any additional notes..."
-                    className="w-full bg-[#FAF7F1] border border-[#C8A477]/60 px-4 py-3 text-sm text-[#2D1F18] focus:border-[#963A32] focus:outline-none"
+                    placeholder="+91"
+                    className="w-full rounded-sm bg-[#F6F1E7] border border-[#E2D7C6] px-4 py-3 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
                   />
                 </div>
+              </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row gap-3">
-                  <button
-                    type="submit"
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-[#963A32] px-7 py-4 text-xs sm:text-sm font-medium uppercase tracking-[0.15em] text-white hover:bg-[#782B24] transition-colors cursor-pointer"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label htmlFor="productType" className="block text-sm text-[#231A15] mb-1.5">
+                    What would you like? *
+                  </label>
+                  <select
+                    id="productType"
+                    name="productType"
+                    required
+                    value={form.productType}
+                    onChange={handleChange}
+                    className="w-full rounded-sm bg-[#F6F1E7] border border-[#E2D7C6] px-4 py-3 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
                   >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                    <span>Submit Enquiry via WhatsApp</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="inline-flex items-center justify-center gap-2 border border-[#65483A]/45 bg-[#FAF7F1] px-5 py-4 text-xs font-medium uppercase tracking-[0.14em] text-[#2D1F18] hover:border-[#963A32] transition-colors cursor-pointer"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-4 h-4 text-[#963A32]" aria-hidden="true" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-4 h-4" aria-hidden="true" />
-                        <span>Copy Summary</span>
-                      </>
-                    )}
-                  </button>
+                    {CATEGORIES.map((cat) => (
+                      <option key={cat.id} value={cat.name}>
+                        {cat.name}
+                      </option>
+                    ))}
+                    <option value="Nameplate">Nameplate</option>
+                    <option value="Other custom Aipan piece">Other custom piece</option>
+                  </select>
                 </div>
 
-                {submittedUrl && (
-                  <p className="text-sm text-[#963A32]">
-                    WhatsApp opened in a new tab. If it did not launch automatically,{' '}
-                    <a
-                      href={submittedUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline font-medium"
-                    >
-                      click here to open your WhatsApp enquiry
-                    </a>
-                    .
-                  </p>
-                )}
-              </form>
-            </div>
-
-            {/* Guidance Sidebar */}
-            <aside className="lg:col-span-4 space-y-6">
-              <div className="bg-[#FAF7F1] border border-[#C8A477]/55 p-6 sm:p-7 space-y-4">
-                <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#963A32] font-medium">
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  <span>How Custom Orders Work</span>
+                <div>
+                  <label htmlFor="preferredSize" className="block text-sm text-[#231A15] mb-1.5">
+                    Preferred size
+                  </label>
+                  <input
+                    id="preferredSize"
+                    name="preferredSize"
+                    type="text"
+                    value={form.preferredSize}
+                    onChange={handleChange}
+                    placeholder="e.g. A4, 12x16 in, or not sure yet"
+                    className="w-full rounded-sm bg-[#F6F1E7] border border-[#E2D7C6] px-4 py-3 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
+                  />
                 </div>
-                <ol className="space-y-3 text-sm text-[#65483A] list-decimal list-inside leading-relaxed">
-                  <li>Share your piece type, names, dates, and size notes using this form.</li>
-                  <li>We review motif balance and confirm pricing &amp; crafting timeline on WhatsApp.</li>
-                  <li>Once approved, your piece is hand-painted and carefully packed for dispatch.</li>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="customisationRequirements"
+                  className="block text-sm text-[#231A15] mb-1.5"
+                >
+                  Names, dates, or design notes *
+                </label>
+                <textarea
+                  id="customisationRequirements"
+                  name="customisationRequirements"
+                  required
+                  rows={3}
+                  value={form.customisationRequirements}
+                  onChange={handleChange}
+                  placeholder="Share names, dates, motifs (Om, Ganesha, Laxmi Paduka), colours, or photo frame details..."
+                  className="w-full rounded-sm bg-[#F6F1E7] border border-[#E2D7C6] px-4 py-3 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm text-[#231A15] mb-1.5">
+                  Occasion or needed-by date
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={3}
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder="Wedding, housewarming, Diwali, birthday, or anything else we should know..."
+                  className="w-full rounded-sm bg-[#F6F1E7] border border-[#E2D7C6] px-4 py-3 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
+                />
+              </div>
+
+              <div className="pt-2 flex flex-wrap gap-3">
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#8F2D25] px-7 py-3.5 text-sm font-medium text-[#FFFCF7] hover:bg-[#71211B] transition-colors cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>Send on WhatsApp</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E2D7C6] bg-[#F6F1E7] px-5 py-3.5 text-sm font-medium text-[#231A15] hover:border-[#8F2D25] transition-colors cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-[#8F2D25]" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                      <span>Copy text</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {submittedUrl && (
+                <p className="text-sm text-[#8F2D25]">
+                  WhatsApp opened in a new tab.{' '}
+                  <a
+                    href={submittedUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline font-medium"
+                  >
+                    Click here if it didn&apos;t open.
+                  </a>
+                </p>
+              )}
+            </form>
+
+            <aside className="lg:col-span-5 space-y-8 lg:pt-1">
+              <div className="border-t border-[#E2D7C6] pt-6">
+                <h2 className="font-serif text-xl font-medium text-[#231A15]">How it works</h2>
+                <ol className="mt-3 space-y-2.5 text-sm text-[#5C493E] list-decimal list-inside leading-relaxed">
+                  <li>Send your item, size, and text details here (or chat directly).</li>
+                  <li>We reply on WhatsApp with the layout, quote, and making time.</li>
+                  <li>Once you confirm, we paint it by hand and send photos before shipping.</li>
                 </ol>
               </div>
 
-              <div className="aipan-geru-surface text-[#F5EFE3] p-6 sm:p-7 border border-[#C8A477]/45">
-                <h2 className="font-serif text-2xl font-semibold">Popular Custom Occasions</h2>
-                <ul className="mt-4 space-y-2 text-sm text-[#F5EFE3]/85">
-                  <li>• Wedding &amp; Anniversary Photo Frames</li>
-                  <li>• Griha Pravesh Welcome Nameplates</li>
-                  <li>• Home Mandir &amp; Pooja Mandalas</li>
-                  <li>• Personalised Wall Clocks &amp; Keepsakes</li>
+              <div className="border-t border-[#E2D7C6] pt-6">
+                <h2 className="font-serif text-xl font-medium text-[#231A15]">
+                  Common custom requests
+                </h2>
+                <ul className="mt-3 space-y-2 text-sm text-[#5C493E]">
+                  <li>Wedding and anniversary photo frames</li>
+                  <li>Baby milestone collage frames</li>
+                  <li>Griha Pravesh nameplates and gifts</li>
+                  <li>Pooja thali, kalash, and Karwa Chauth sets</li>
                 </ul>
               </div>
             </aside>

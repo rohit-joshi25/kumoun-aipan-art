@@ -31,10 +31,10 @@ export default function Seo({
   useEffect(() => {
     const fullTitle = title
       ? `${title} | ${BRAND.name}`
-      : `${BRAND.name} — Traditional Handmade Kumaoni Aipan Artwork`;
+      : `${BRAND.name} | Hand-painted Aipan art from Pithoragarh`;
     const metaDescription =
       description ||
-      'Kumoun Aipan Art celebrates traditional Kumaoni Aipan art from Uttarakhand—handcrafted frames, devotional pieces, wall clocks, and personalised gifts.';
+      'Hand-painted Kumaoni Aipan photo frames, wall clocks, pooja thalis, kalash pots, and custom gifts made in Pithoragarh, Uttarakhand.';
     const canonicalUrl = toAbsoluteUrl(path);
     const ogImageUrl = toAbsoluteUrl(image || BRAND.defaultOgImage);
     const ogImageAlt = imageAlt || fullTitle;
