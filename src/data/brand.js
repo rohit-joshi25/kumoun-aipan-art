@@ -11,7 +11,7 @@ export const BRAND = {
     'Handcrafted Kumaoni Aipan Artwork • Customised Frames & Bespoke Orders Open via WhatsApp',
   whatsappNumber: '917876516970',
   whatsappDisplay: '+91 78765 16970',
-  email: 'latajoshi.pith@gmail.com',
+  email: 'rohitjoshi2899@gmail.com',
   instagramHandle: '@kumoun_aipan.art',
   instagramUrl: 'https://www.instagram.com/kumoun_aipan.art',
   facebookName: 'Kumoun Aipan Art',
