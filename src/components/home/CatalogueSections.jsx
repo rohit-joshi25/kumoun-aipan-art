@@ -13,20 +13,21 @@ export function FeaturedArtworkSection() {
   const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 6);
 
   return (
-    <section className="bg-[#FFFCF7] py-16 sm:py-20 border-b border-[#E2D7C6]">
+    <section className="bg-[#FFFCF7] py-16 sm:py-22 border-b border-[#E2D7C6]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-11">
           <div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#231A15]">
+            <p className="aipan-eyebrow">The collection</p>
+            <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#231A15]">
               Selected work
             </h2>
-            <p className="mt-1.5 text-sm sm:text-base text-[#5C493E]">
+            <p className="mt-2 text-sm sm:text-base text-[#5C493E]">
               A few favourite pieces from our recent handmade batches.
             </p>
           </div>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8F2D25] hover:text-[#71211B] transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#8F2D25]/25 px-4 py-2 text-sm font-medium text-[#8F2D25] transition-colors hover:border-[#8F2D25] hover:bg-[#8F2D25] hover:text-[#FFFCF7] shrink-0"
           >
             <span>View all {PRODUCTS.length} pieces</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -48,15 +49,18 @@ export function FeaturedArtworkSection() {
  */
 export function CategoryGridSection() {
   return (
-    <section className="bg-[#F6F1E7] py-16 sm:py-20 border-b border-[#E2D7C6]">
+    <section className="relative overflow-hidden bg-[#F6F1E7] py-16 sm:py-22 border-b border-[#E2D7C6]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#231A15]">
-            Browse by category
-          </h2>
+          <div>
+            <p className="aipan-eyebrow">Shop by category</p>
+            <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#231A15]">
+              Browse by category
+            </h2>
+          </div>
           <Link
             to="/gallery"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#231A15] hover:text-[#8F2D25] transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#231A15] transition-colors hover:text-[#8F2D25] shrink-0"
           >
             <span>Open photo gallery</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -72,7 +76,7 @@ export function CategoryGridSection() {
                 to={`/shop?category=${cat.slug}`}
                 className="group block"
               >
-                <div className="aspect-[4/3] overflow-hidden rounded-sm bg-[#EDE5D6]">
+                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-[#EDE5D6] ring-1 ring-[#E2D7C6]/70 shadow-[0_16px_34px_-28px_rgba(35,26,21,0.55)] transition-shadow duration-300 group-hover:shadow-[0_24px_44px_-24px_rgba(35,26,21,0.45)]">
                   <ArtworkMedia
                     image={cat.image}
                     webp={cat.webp}
@@ -80,14 +84,14 @@ export function CategoryGridSection() {
                     motif={cat.motif}
                     fallbackLabel={cat.shortTitle}
                     compact
-                    imgClassName="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    imgClassName="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
                 </div>
-                <div className="mt-3 flex items-baseline justify-between gap-2">
-                  <h3 className="font-serif text-lg sm:text-xl font-medium text-[#231A15] group-hover:text-[#8F2D25] transition-colors">
+                <div className="mt-3.5 flex items-center justify-between gap-2">
+                  <h3 className="font-serif text-lg sm:text-xl font-medium text-[#231A15] transition-colors group-hover:text-[#8F2D25]">
                     {cat.name}
                   </h3>
-                  <span className="text-xs text-[#5C493E] shrink-0">
+                  <span className="shrink-0 rounded-full border border-[#E2D7C6] bg-[#FFFCF7] px-2.5 py-0.5 text-xs text-[#5C493E]">
                     {count} {count === 1 ? 'item' : 'items'}
                   </span>
                 </div>

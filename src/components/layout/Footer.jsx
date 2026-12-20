@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mail, MapPin, MessageCircle } from 'lucide-react';
 import { BRAND } from '../../data/brand';
 import { CATEGORIES } from '../../data/categories';
-import { AipanWordmark, InstagramIcon, FacebookIcon } from '../common/AipanMotifs';
+import { AipanWordmark, AipanMandala, InstagramIcon, FacebookIcon } from '../common/AipanMotifs';
 import { buildGeneralEnquiryWhatsAppUrl } from '../../utils/whatsapp';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -15,12 +15,17 @@ export default function Footer() {
   });
 
   return (
-    <footer className="bg-[#231A15] text-[#F6F1E7]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+    <footer className="relative overflow-hidden bg-[#231A15] text-[#F6F1E7]">
+      <div
+        className="h-1 w-full bg-gradient-to-r from-[#8F2D25] via-[#B68F5E] to-[#8F2D25]"
+        aria-hidden="true"
+      />
+      <AipanMandala className="pointer-events-none absolute -right-24 -top-16 h-80 w-80 text-[#F6F1E7]/5" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
-            <Link to="/" aria-label="Kumoun Aipan Art Home">
+            <Link to="/" aria-label="Kumoun Aipan Art Home" className="inline-block">
               <AipanWordmark inverted showTagline />
             </Link>
             <p className="text-sm text-[#F6F1E7]/75 leading-relaxed max-w-sm">

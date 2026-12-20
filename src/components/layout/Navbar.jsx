@@ -14,6 +14,7 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const { pathname } = useLocation();
   const [openForPath, setOpenForPath] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
   const mobileOpen = openForPath === pathname;
 
   useEffect(() => {
@@ -22,6 +23,15 @@ export default function Navbar() {
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 8);
+    }
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const toggleMobile = () => {
@@ -34,7 +44,11 @@ export default function Navbar() {
   });
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F6F1E7]/95 backdrop-blur-sm border-b border-[#E2D7C6]">
+    <header
+      className={`sticky top-0 z-40 bg-[#F6F1E7]/90 backdrop-blur-md border-b border-[#E2D7C6] transition-shadow duration-300 ${
+        scrolled ? 'shadow-[0_12px_30px_-20px_rgba(35,26,21,0.4)]' : ''
+      }`}
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-18 items-center justify-between gap-4">
           <Link to="/" aria-label="Kumoun Aipan Art Home" className="shrink-0">
@@ -60,7 +74,7 @@ export default function Navbar() {
                     <span>{item.label}</span>
                     {isActive && (
                       <span
-                        className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#8F2D25]"
+                        className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#8F2D25]"
                         aria-hidden="true"
                       />
                     )}
@@ -74,7 +88,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             <Link
               to="/custom-order"
-              className="rounded-full bg-[#231A15] px-5 py-2 text-sm font-medium text-[#FFFCF7] transition-colors hover:bg-[#8F2D25]"
+              className="rounded-full bg-[#231A15] px-5 py-2.5 text-sm font-medium text-[#FFFCF7] shadow-[0_10px_20px_-12px_rgba(35,26,21,0.7)] transition-colors hover:bg-[#8F2D25]"
             >
               Custom order
             </Link>
@@ -98,7 +112,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="md:hidden border-t border-[#E2D7C6] bg-[#FFFCF7] px-4 sm:px-6 py-5"
+          className="aipan-rise md:hidden border-t border-[#E2D7C6] bg-[#FFFCF7] px-4 sm:px-6 py-5 shadow-[0_24px_40px_-24px_rgba(35,26,21,0.35)]"
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col">
             <NavLink

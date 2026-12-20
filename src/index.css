@@ -33,6 +33,156 @@
   }
 }
 
+@layer components {
+  /* Small uppercase label that sits above headings */
+  .aipan-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8F2D25;
+  }
+
+  .aipan-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.6;
+  }
+
+  .aipan-eyebrow-light {
+    color: #F3DCC4;
+  }
+
+  /* Primary brand button */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background-color: #8F2D25;
+    color: #FFFCF7;
+    padding: 0.8rem 1.65rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    box-shadow:
+      0 12px 24px -14px rgba(143, 45, 37, 0.75),
+      inset 0 1px 0 rgba(255, 252, 247, 0.16);
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #71211B;
+    box-shadow:
+      0 16px 28px -14px rgba(113, 33, 27, 0.8),
+      inset 0 1px 0 rgba(255, 252, 247, 0.16);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Light button for deep red surfaces */
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background-color: #FFFCF7;
+    color: #231A15;
+    padding: 0.8rem 1.65rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    box-shadow: 0 14px 28px -16px rgba(35, 26, 21, 0.55);
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
+  }
+
+  .btn-light:hover {
+    background-color: #F6F1E7;
+    box-shadow: 0 18px 32px -16px rgba(35, 26, 21, 0.6);
+    transform: translateY(-1px);
+  }
+
+  /* Quiet outline button */
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(35, 26, 21, 0.28);
+    background-color: transparent;
+    color: #231A15;
+    padding: 0.8rem 1.4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    transition:
+      border-color 200ms ease,
+      color 200ms ease,
+      background-color 200ms ease,
+      transform 200ms ease;
+  }
+
+  .btn-outline:hover {
+    border-color: #8F2D25;
+    background-color: rgba(143, 45, 37, 0.04);
+    color: #8F2D25;
+    transform: translateY(-1px);
+  }
+
+  /* Form controls */
+  .aipan-field {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid #E2D7C6;
+    background-color: #F8F4EC;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: #231A15;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .aipan-field::placeholder {
+    color: #7D6C5E;
+  }
+
+  .aipan-field:focus {
+    outline: none;
+    border-color: #8F2D25;
+    background-color: #FFFCF7;
+    box-shadow: 0 0 0 3px rgba(143, 45, 37, 0.12);
+  }
+
+  /* Soft card surface */
+  .aipan-card {
+    border-radius: 1rem;
+    border: 1px solid #E8DECD;
+    background-color: #FFFCF7;
+    box-shadow: 0 18px 40px -30px rgba(35, 26, 21, 0.35);
+  }
+}
+
 .aipan-geru-surface {
   background-color: #8F2D25;
   background-image:
@@ -67,8 +217,51 @@
   animation-play-state: paused;
 }
 
+@keyframes aipan-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aipan-rise {
+  animation: aipan-rise 700ms cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+
+.aipan-rise-delay-1 {
+  animation-delay: 90ms;
+}
+
+.aipan-rise-delay-2 {
+  animation-delay: 180ms;
+}
+
+.aipan-rise-delay-3 {
+  animation-delay: 270ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aipan-marquee-track {
     animation: none;
+  }
+
+  .aipan-rise {
+    animation: none;
+  }
+
+  .btn-primary,
+  .btn-light,
+  .btn-outline {
+    transition: none;
+  }
+
+  .btn-primary:hover,
+  .btn-light:hover,
+  .btn-outline:hover {
+    transform: none;
   }
 }

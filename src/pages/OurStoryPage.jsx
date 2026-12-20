@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Seo from '../components/common/Seo';
+import PageHeader from '../components/common/PageHeader';
 import ArtworkMedia from '../components/common/ArtworkMedia';
 
 const MOTIFS = [
@@ -44,35 +45,36 @@ export default function OurStoryPage() {
         path="/our-story"
       />
 
-      <section className="bg-[#F6F1E7] border-b border-[#E2D7C6] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#231A15] max-w-2xl leading-tight">
-            About Kumaoni Aipan
-          </h1>
-          <p className="mt-3 max-w-xl text-base text-[#5C493E] leading-relaxed">
-            A traditional folk art from the hills of Uttarakhand, painted by hand with red earth
-            and white rice paste.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Heritage"
+        title="About Kumaoni Aipan"
+        description="A traditional folk art from the hills of Uttarakhand, painted by hand with red earth and white rice paste."
+      />
 
       <section className="bg-[#FFFCF7] py-14 sm:py-20 border-b border-[#E2D7C6]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5">
-              <div className="aspect-[4/5] overflow-hidden rounded-sm bg-[#EDE5D6]">
-                <ArtworkMedia
-                  image="/images/artwork/ganesha-white-easel-mountains.jpeg"
-                  webp={null}
-                  alt="Hand-painted Ganesha Aipan frame on a wooden easel in the Kumaon hills"
-                  motif="hero-mandala"
-                  fallbackLabel="Aipan frame in Pithoragarh"
+              <div className="relative">
+                <div
+                  className="absolute -bottom-4 -right-4 h-full w-full rounded-xl border border-[#8F2D25]/20"
+                  aria-hidden="true"
                 />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#EDE5D6] ring-1 ring-[#231A15]/5 shadow-[0_30px_55px_-34px_rgba(35,26,21,0.5)]">
+                  <ArtworkMedia
+                    image="/images/artwork/ganesha-white-easel-mountains.jpeg"
+                    webp={null}
+                    alt="Hand-painted Ganesha Aipan frame on a wooden easel in the Kumaon hills"
+                    motif="hero-mandala"
+                    fallbackLabel="Aipan frame in Pithoragarh"
+                  />
+                </div>
               </div>
             </div>
 
             <div className="lg:col-span-7 space-y-5 text-base text-[#5C493E] leading-relaxed max-w-xl">
-              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#231A15]">
+              <p className="aipan-eyebrow">The craft</p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#231A15]">
                 Geru, biswar, and steady brushwork
               </h2>
               <p>
@@ -97,22 +99,27 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      <section className="bg-[#F6F1E7] py-14 sm:py-20">
+      <section className="bg-[#F6F1E7] py-16 sm:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#231A15]">
+          <p className="aipan-eyebrow">Sacred symbols</p>
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#231A15]">
             Common motifs in our work
           </h2>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {MOTIFS.map((item) => (
-              <article key={item.name} className="flex flex-col sm:flex-row gap-5 items-start">
-                <div className="w-full sm:w-36 aspect-square shrink-0 overflow-hidden rounded-sm bg-[#EDE5D6]">
+              <article
+                key={item.name}
+                className="aipan-card group flex flex-col sm:flex-row gap-5 items-start p-4 sm:p-5 transition-transform duration-300 hover:-translate-y-1"
+              >
+                <div className="w-full sm:w-36 aspect-square shrink-0 overflow-hidden rounded-xl bg-[#EDE5D6] ring-1 ring-[#E2D7C6]/70">
                   <ArtworkMedia
                     image={item.image}
                     webp={null}
                     alt={item.name}
                     motif={item.motif}
                     compact
+                    imgClassName="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </div>
                 <div>
@@ -126,10 +133,7 @@ export default function OurStoryPage() {
           </div>
 
           <div className="mt-16 pt-10 border-t border-[#E2D7C6] flex flex-wrap items-center gap-5">
-            <Link
-              to="/shop"
-              className="inline-flex items-center gap-2 rounded-full bg-[#8F2D25] px-7 py-3 text-sm font-medium text-[#FFFCF7] hover:bg-[#71211B] transition-colors"
-            >
+            <Link to="/shop" className="btn-primary">
               <span>Browse artwork</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle, Quote, Send } from 'lucide-react';
-import { InstagramIcon } from '../common/AipanMotifs';
+import { InstagramIcon, AipanMandala } from '../common/AipanMotifs';
 import ArtworkMedia from '../common/ArtworkMedia';
 import { BRAND } from '../../data/brand';
 import { GALLERY_ITEMS } from '../../data/gallery';
@@ -13,11 +13,13 @@ import { buildGeneralEnquiryWhatsAppUrl } from '../../utils/whatsapp';
  */
 export function PersonalisedPromoSection() {
   return (
-    <section className="aipan-geru-surface text-[#FFFCF7] py-16 sm:py-22">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden aipan-geru-surface text-[#FFFCF7] py-16 sm:py-22">
+      <AipanMandala className="pointer-events-none absolute -right-24 -bottom-28 h-96 w-96 text-[#FFFCF7]/10" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-tight">
+            <p className="aipan-eyebrow aipan-eyebrow-light">Custom commissions</p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-tight tracking-tight">
               Want a name, date, or family photo painted in Aipan?
             </h2>
             <p className="text-base text-[#FFFCF7]/85 leading-relaxed max-w-lg">
@@ -26,10 +28,7 @@ export function PersonalisedPromoSection() {
               and we will share options and pricing on WhatsApp.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-5">
-              <Link
-                to="/custom-order"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FFFCF7] px-7 py-3 text-sm font-medium text-[#231A15] hover:bg-[#F6F1E7] transition-colors"
-              >
+              <Link to="/custom-order" className="btn-light">
                 <span>Start a custom order</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
@@ -44,7 +43,7 @@ export function PersonalisedPromoSection() {
 
           <div className="lg:col-span-6">
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <div className="aspect-[4/5] overflow-hidden rounded-sm bg-[#71211B]">
+              <div className="aspect-[4/5] overflow-hidden rounded-xl bg-[#71211B] ring-1 ring-[#FFFCF7]/15 shadow-[0_26px_46px_-28px_rgba(35,26,21,0.7)]">
                 <ArtworkMedia
                   image="/images/artwork/karwa-chauth-aipan-thali-set.jpeg"
                   webp={null}
@@ -54,7 +53,7 @@ export function PersonalisedPromoSection() {
                   compact
                 />
               </div>
-              <div className="aspect-[4/5] overflow-hidden rounded-sm bg-[#71211B] mt-6 sm:mt-10">
+              <div className="aspect-[4/5] overflow-hidden rounded-xl bg-[#71211B] ring-1 ring-[#FFFCF7]/15 shadow-[0_26px_46px_-28px_rgba(35,26,21,0.7)] mt-6 sm:mt-10">
                 <ArtworkMedia
                   image="/images/artwork/newborn-milestone-aipan-frame.jpeg"
                   webp={null}
@@ -81,19 +80,26 @@ export function CulturalHeritageSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-5">
-            <div className="aspect-[4/5] overflow-hidden rounded-sm bg-[#EDE5D6]">
-              <ArtworkMedia
-                image="/images/artwork/ganesha-white-easel-mountains.jpeg"
-                webp={null}
-                alt="Red-on-white Ganesha Aipan frame on a wooden easel against the Kumaon hills"
-                motif="devotional-lotus"
-                fallbackLabel="Aipan frame in Pithoragarh"
+            <div className="relative">
+              <div
+                className="absolute -bottom-4 -right-4 h-full w-full rounded-xl border border-[#8F2D25]/20"
+                aria-hidden="true"
               />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#EDE5D6] ring-1 ring-[#231A15]/5 shadow-[0_30px_55px_-34px_rgba(35,26,21,0.5)]">
+                <ArtworkMedia
+                  image="/images/artwork/ganesha-white-easel-mountains.jpeg"
+                  webp={null}
+                  alt="Red-on-white Ganesha Aipan frame on a wooden easel against the Kumaon hills"
+                  motif="devotional-lotus"
+                  fallbackLabel="Aipan frame in Pithoragarh"
+                />
+              </div>
             </div>
           </div>
 
           <div className="lg:col-span-7 space-y-5 max-w-xl">
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#231A15] leading-tight">
+            <p className="aipan-eyebrow">The tradition</p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#231A15] leading-tight tracking-tight">
               A Kumaoni household tradition, painted for everyday walls
             </h2>
             <p className="text-base text-[#5C493E] leading-relaxed">
@@ -176,10 +182,11 @@ export function InstagramGallerySection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#231A15]">
+            <p className="aipan-eyebrow">From the studio</p>
+            <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#231A15]">
               More from Instagram
             </h2>
-            <p className="mt-1 text-sm text-[#5C493E]">
+            <p className="mt-2 text-sm text-[#5C493E]">
               Photos from Pithoragarh, finished pieces, and recent custom orders.
             </p>
           </div>
@@ -204,12 +211,12 @@ export function InstagramGallerySection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {previewItems.map((item) => (
             <Link
               key={item.id}
               to="/gallery"
-              className="group relative aspect-square rounded-sm bg-[#EDE5D6] overflow-hidden"
+              className="group relative aspect-square rounded-lg bg-[#EDE5D6] overflow-hidden ring-1 ring-[#E2D7C6]/70 shadow-[0_16px_34px_-28px_rgba(35,26,21,0.55)] transition-shadow duration-300 hover:shadow-[0_22px_40px_-24px_rgba(35,26,21,0.45)]"
               aria-label={`View ${item.title} in gallery`}
             >
               <ArtworkMedia
@@ -221,6 +228,14 @@ export function InstagramGallerySection() {
                 compact
                 imgClassName="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
+              <span
+                className="absolute inset-0 flex items-center justify-center bg-[#231A15]/0 transition-colors duration-300 group-hover:bg-[#231A15]/30"
+                aria-hidden="true"
+              >
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFCF7]/95 text-[#231A15] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <InstagramIcon className="w-4 h-4" />
+                </span>
+              </span>
             </Link>
           ))}
         </div>
@@ -256,7 +271,8 @@ export function EnquiryNewsletterSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-5 space-y-4">
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#231A15]">
+            <p className="aipan-eyebrow">Get in touch</p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#231A15]">
               Have a question about a piece?
             </h2>
             <p className="text-base text-[#5C493E] leading-relaxed">
@@ -307,7 +323,10 @@ export function EnquiryNewsletterSection() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form
+            onSubmit={handleSubmit}
+            className="aipan-card lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 sm:p-8"
+          >
             <div>
               <label htmlFor="home-enquiry-name" className="block text-sm text-[#231A15] mb-1.5">
                 Your name *
@@ -319,7 +338,7 @@ export function EnquiryNewsletterSection() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name"
-                className="w-full rounded-sm bg-[#F6F1E7] border border-[#E2D7C6] px-4 py-3 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
+                className="aipan-field"
               />
             </div>
 
@@ -334,7 +353,7 @@ export function EnquiryNewsletterSection() {
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
                 placeholder="Your WhatsApp number or email"
-                className="w-full rounded-sm bg-[#F6F1E7] border border-[#E2D7C6] px-4 py-3 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
+                className="aipan-field"
               />
             </div>
 
@@ -348,15 +367,12 @@ export function EnquiryNewsletterSection() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell us which piece you liked, preferred size, or occasion..."
-                className="w-full rounded-sm bg-[#F6F1E7] border border-[#E2D7C6] px-4 py-3 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
+                className="aipan-field"
               />
             </div>
 
             <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-1">
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#8F2D25] px-7 py-3 text-sm font-medium text-[#FFFCF7] hover:bg-[#71211B] transition-colors cursor-pointer"
-              >
+              <button type="submit" className="btn-primary cursor-pointer">
                 <Send className="w-4 h-4" aria-hidden="true" />
                 <span>Send on WhatsApp</span>
               </button>

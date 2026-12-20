@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import Seo from '../components/common/Seo';
+import PageHeader from '../components/common/PageHeader';
 import ProductCard from '../components/common/ProductCard';
 import { BRAND } from '../data/brand';
 import { CATEGORIES } from '../data/categories';
@@ -76,18 +77,15 @@ export default function ShopPage() {
       />
 
       {/* Page Header */}
-      <section className="bg-[#F6F1E7] border-b border-[#E2D7C6] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#231A15]">
-            {activeCategoryObj ? activeCategoryObj.name : 'All artwork'}
-          </h1>
-          <p className="mt-3 max-w-xl text-base text-[#5C493E] leading-relaxed">
-            {activeCategoryObj
-              ? activeCategoryObj.description
-              : 'Every piece is painted by hand. Tap any item to view more photos or message us on WhatsApp for pricing and sizes.'}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Handmade collection"
+        title={activeCategoryObj ? activeCategoryObj.name : 'All artwork'}
+        description={
+          activeCategoryObj
+            ? activeCategoryObj.description
+            : 'Every piece is painted by hand. Tap any item to view more photos or message us on WhatsApp for pricing and sizes.'
+        }
+      />
 
       {/* Filters & Grid */}
       <section className="py-10 sm:py-14 bg-[#FFFCF7]">
@@ -105,8 +103,8 @@ export default function ShopPage() {
               onClick={() => handleCategoryChange('all')}
               className={`rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer ${
                 activeCategory === 'all'
-                  ? 'bg-[#231A15] text-[#FFFCF7] border-[#231A15]'
-                  : 'bg-[#F6F1E7] text-[#231A15] border-[#E2D7C6] hover:border-[#8F2D25]'
+                  ? 'bg-[#8F2D25] text-[#FFFCF7] border-[#8F2D25] shadow-[0_10px_18px_-12px_rgba(143,45,37,0.8)]'
+                  : 'bg-[#F6F1E7] text-[#231A15] border-[#E2D7C6] hover:border-[#8F2D25] hover:text-[#8F2D25]'
               }`}
             >
               All ({PRODUCTS.length})
@@ -124,8 +122,8 @@ export default function ShopPage() {
                   onClick={() => handleCategoryChange(category.slug)}
                   className={`rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#231A15] text-[#FFFCF7] border-[#231A15]'
-                      : 'bg-[#F6F1E7] text-[#231A15] border-[#E2D7C6] hover:border-[#8F2D25]'
+                      ? 'bg-[#8F2D25] text-[#FFFCF7] border-[#8F2D25] shadow-[0_10px_18px_-12px_rgba(143,45,37,0.8)]'
+                      : 'bg-[#F6F1E7] text-[#231A15] border-[#E2D7C6] hover:border-[#8F2D25] hover:text-[#8F2D25]'
                   }`}
                 >
                   {category.name} ({count})
@@ -147,7 +145,7 @@ export default function ShopPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search frames, clocks, thalis..."
                 aria-label="Search products"
-                className="w-full rounded-full bg-[#F6F1E7] border border-[#E2D7C6] pl-10 pr-4 py-2.5 text-sm text-[#231A15] focus:border-[#8F2D25] focus:bg-[#FFFCF7] focus:outline-none"
+                className="aipan-field rounded-full pl-10 pr-4 py-2.5"
               />
             </div>
 
@@ -170,7 +168,7 @@ export default function ShopPage() {
 
           {/* Product Grid */}
           {filteredProducts.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12">
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-14">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -206,21 +204,20 @@ export default function ShopPage() {
           )}
 
           {/* Custom Commission Note */}
-          <div className="mt-18 pt-10 border-t border-[#E2D7C6] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="mt-18 rounded-2xl border border-[#E2D7C6] bg-[#F6F1E7] px-6 py-8 sm:px-10 sm:py-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#231A15]">
+              <p className="aipan-eyebrow">Made to order</p>
+              <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#231A15]">
                 Need a different size, name, or photo?
               </h2>
-              <p className="mt-1.5 text-sm sm:text-base text-[#5C493E] max-w-xl">
+              <p className="mt-2 text-sm sm:text-base text-[#5C493E] max-w-xl">
                 Send your details through the custom order form and we will reply directly on
                 WhatsApp.
               </p>
             </div>
-            <Link
-              to="/custom-order"
-              className="shrink-0 rounded-full bg-[#8F2D25] px-6 py-3 text-sm font-medium text-[#FFFCF7] hover:bg-[#71211B] transition-colors"
-            >
-              Start a custom order
+            <Link to="/custom-order" className="btn-primary shrink-0">
+              <span>Start a custom order</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

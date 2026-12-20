@@ -23,11 +23,8 @@ export default function ProductDetailPage() {
           <p className="mt-3 text-[#5C493E]">
             This item may have been renamed or removed from the catalogue.
           </p>
-          <Link
-            to="/shop"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#8F2D25] px-6 py-3 text-sm font-medium text-[#FFFCF7] hover:bg-[#71211B]"
-          >
-            <ArrowLeft className="w-4 h-4" />
+          <Link to="/shop" className="btn-primary mt-6">
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to shop</span>
           </Link>
         </section>
@@ -146,16 +143,18 @@ function ProductDetailContent({ product }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Image Gallery */}
             <div className="lg:col-span-7 space-y-3">
-              <div className="aspect-[4/3] sm:aspect-[5/4] overflow-hidden rounded-sm bg-[#EDE5D6]">
-                <ArtworkMedia
-                  image={activeImage?.fallback || activeImage?.src}
-                  webp={activeImage?.webp}
-                  alt={activeImage?.alt || `${product.name} - ${product.category}`}
-                  motif={product.motif}
-                  fallbackLabel={product.name}
-                  imgClassName="w-full h-full object-contain"
-                  eager
-                />
+              <div className="rounded-2xl border border-[#E2D7C6]/70 bg-[#F1EADF] p-2 sm:p-3 shadow-[0_24px_50px_-36px_rgba(35,26,21,0.45)]">
+                <div className="aspect-[4/3] sm:aspect-[5/4] overflow-hidden rounded-xl bg-[#EDE5D6]">
+                  <ArtworkMedia
+                    image={activeImage?.fallback || activeImage?.src}
+                    webp={activeImage?.webp}
+                    alt={activeImage?.alt || `${product.name} - ${product.category}`}
+                    motif={product.motif}
+                    fallbackLabel={product.name}
+                    imgClassName="w-full h-full object-contain"
+                    eager
+                  />
+                </div>
               </div>
 
               {images.length > 1 && (
@@ -166,8 +165,10 @@ function ProductDetailContent({ product }) {
                       type="button"
                       onClick={() => setSelectedIndex(idx)}
                       aria-label={`View image ${idx + 1} of ${product.name}`}
-                      className={`aspect-square overflow-hidden rounded-sm bg-[#EDE5D6] border-2 transition-colors cursor-pointer ${
-                        selectedIndex === idx ? 'border-[#8F2D25]' : 'border-transparent opacity-80 hover:opacity-100'
+                      className={`aspect-square overflow-hidden rounded-lg bg-[#EDE5D6] border-2 transition-all cursor-pointer ${
+                        selectedIndex === idx
+                          ? 'border-[#8F2D25] opacity-100 shadow-[0_10px_20px_-14px_rgba(143,45,37,0.8)]'
+                          : 'border-transparent opacity-70 hover:opacity-100'
                       }`}
                     >
                       <ArtworkMedia
@@ -188,12 +189,12 @@ function ProductDetailContent({ product }) {
               <div>
                 <Link
                   to={`/shop?category=${product.categorySlug}`}
-                  className="text-sm text-[#8F2D25] font-medium hover:underline"
+                  className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8F2D25] hover:underline"
                 >
                   {product.category}
                 </Link>
 
-                <h1 className="mt-1.5 font-serif text-3xl sm:text-4xl font-medium text-[#231A15] leading-tight">
+                <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#231A15] leading-tight">
                   {product.name}
                 </h1>
 
@@ -211,15 +212,15 @@ function ProductDetailContent({ product }) {
               <p className="text-base text-[#5C493E] leading-relaxed">{product.description}</p>
 
               {(product.dimensions || product.materials) && (
-                <div className="border-t border-b border-[#E2D7C6] py-4 space-y-2 text-sm">
+                <div className="rounded-xl border border-[#E2D7C6] bg-[#F9F5EE] divide-y divide-[#E2D7C6]/70 px-4 text-sm">
                   {product.dimensions && (
-                    <div className="flex justify-between gap-4">
+                    <div className="flex justify-between gap-4 py-3">
                       <span className="text-[#5C493E]">Size</span>
                       <span className="font-medium text-[#231A15]">{product.dimensions}</span>
                     </div>
                   )}
                   {product.materials && (
-                    <div className="flex justify-between gap-4">
+                    <div className="flex justify-between gap-4 py-3">
                       <span className="text-[#5C493E]">Materials</span>
                       <span className="font-medium text-[#231A15]">{product.materials}</span>
                     </div>
@@ -227,7 +228,7 @@ function ProductDetailContent({ product }) {
                 </div>
               )}
 
-              <div className="border-t border-[#E2D7C6] pt-5">
+              <div className="rounded-xl border border-[#E2D7C6]/70 bg-[#F9F5EE] px-5 py-4">
                 <h2 className="font-serif text-lg font-medium text-[#231A15]">
                   {product.customisable ? 'Customisation' : 'Handmade note'}
                 </h2>
@@ -268,16 +269,13 @@ function ProductDetailContent({ product }) {
                     href={whatsappOrderUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#8F2D25] px-7 py-3.5 text-sm font-medium text-[#FFFCF7] hover:bg-[#71211B] transition-colors"
+                    className="btn-primary flex-1 px-7 py-3.5"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>{hasRealPrice ? 'Order on WhatsApp' : 'Ask price on WhatsApp'}</span>
                   </a>
 
-                  <Link
-                    to="/custom-order"
-                    className="inline-flex items-center justify-center rounded-full border border-[#231A15]/30 px-6 py-3.5 text-sm font-medium text-[#231A15] hover:border-[#8F2D25] hover:text-[#8F2D25] transition-colors"
-                  >
+                  <Link to="/custom-order" className="btn-outline px-6 py-3.5">
                     Customise
                   </Link>
                 </div>
@@ -291,19 +289,22 @@ function ProductDetailContent({ product }) {
 
           {relatedProducts.length > 0 && (
             <div className="mt-20 pt-12 border-t border-[#E2D7C6]">
-              <div className="flex items-baseline justify-between gap-4 mb-8">
-                <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#231A15]">
-                  More artwork
-                </h2>
+              <div className="flex items-end justify-between gap-4 mb-8">
+                <div>
+                  <p className="aipan-eyebrow">Keep exploring</p>
+                  <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#231A15]">
+                    More artwork
+                  </h2>
+                </div>
                 <Link
                   to="/shop"
-                  className="text-sm font-medium text-[#8F2D25] hover:underline"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#8F2D25]/25 px-4 py-2 text-sm font-medium text-[#8F2D25] transition-colors hover:border-[#8F2D25] hover:bg-[#8F2D25] hover:text-[#FFFCF7]"
                 >
                   View all
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-7 gap-y-12">
                 {relatedProducts.map((item) => (
                   <ProductCard key={item.id} product={item} />
                 ))}

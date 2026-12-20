@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, MessageCircle, X } from 'lucide-react';
 import Seo from '../components/common/Seo';
+import PageHeader from '../components/common/PageHeader';
 import ArtworkMedia from '../components/common/ArtworkMedia';
 import { GALLERY_ITEMS } from '../data/gallery';
 import { CATEGORIES } from '../data/categories';
@@ -51,17 +52,11 @@ export default function GalleryPage() {
         path="/gallery"
       />
 
-      <section className="bg-[#F6F1E7] border-b border-[#E2D7C6] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-serif text-4xl sm:text-5xl font-medium text-[#231A15]">
-            Gallery
-          </h1>
-          <p className="mt-3 max-w-xl text-base text-[#5C493E] leading-relaxed">
-            Finished frames, clocks, thalis, and custom pieces photographed in Pithoragarh. Click
-            any photo to see it larger.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Portfolio"
+        title="Gallery"
+        description="Finished frames, clocks, thalis, and custom pieces photographed in Pithoragarh. Click any photo to see it larger."
+      />
 
       <section className="bg-[#FFFCF7] py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -75,8 +70,8 @@ export default function GalleryPage() {
               }}
               className={`rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer ${
                 selectedCategory === 'All'
-                  ? 'bg-[#231A15] text-[#FFFCF7] border-[#231A15]'
-                  : 'bg-[#F6F1E7] text-[#231A15] border-[#E2D7C6] hover:border-[#8F2D25]'
+                  ? 'bg-[#8F2D25] text-[#FFFCF7] border-[#8F2D25] shadow-[0_10px_18px_-12px_rgba(143,45,37,0.8)]'
+                  : 'bg-[#F6F1E7] text-[#231A15] border-[#E2D7C6] hover:border-[#8F2D25] hover:text-[#8F2D25]'
               }`}
             >
               All
@@ -91,8 +86,8 @@ export default function GalleryPage() {
                 }}
                 className={`rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer ${
                   selectedCategory === cat.name
-                    ? 'bg-[#231A15] text-[#FFFCF7] border-[#231A15]'
-                    : 'bg-[#F6F1E7] text-[#231A15] border-[#E2D7C6] hover:border-[#8F2D25]'
+                    ? 'bg-[#8F2D25] text-[#FFFCF7] border-[#8F2D25] shadow-[0_10px_18px_-12px_rgba(143,45,37,0.8)]'
+                    : 'bg-[#F6F1E7] text-[#231A15] border-[#E2D7C6] hover:border-[#8F2D25] hover:text-[#8F2D25]'
                 }`}
               >
                 {cat.name}
@@ -116,7 +111,7 @@ export default function GalleryPage() {
                     type="button"
                     onClick={() => setLightboxIndex(idx)}
                     aria-label={`Open ${item.title}`}
-                    className={`block w-full ${aspectClass} overflow-hidden rounded-sm bg-[#EDE5D6] cursor-pointer text-left`}
+                    className={`block w-full ${aspectClass} overflow-hidden rounded-xl bg-[#EDE5D6] cursor-pointer text-left ring-1 ring-[#E2D7C6]/70 shadow-[0_18px_36px_-28px_rgba(35,26,21,0.5)] transition-shadow duration-300 group-hover:shadow-[0_24px_44px_-24px_rgba(35,26,21,0.42)]`}
                   >
                     <ArtworkMedia
                       image={item.image}
@@ -125,29 +120,29 @@ export default function GalleryPage() {
                       motif={item.motif}
                       fallbackLabel={item.title}
                       compact
-                      imgClassName="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      imgClassName="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   </button>
 
-                  <figcaption className="pt-2.5">
-                    <h2 className="font-serif text-lg font-medium text-[#231A15]">
+                  <figcaption className="pt-3">
+                    <h2 className="font-serif text-lg font-medium text-[#231A15] transition-colors group-hover:text-[#8F2D25]">
                       {item.title}
                     </h2>
-                    <p className="mt-0.5 text-sm text-[#5C493E]">{item.caption}</p>
+                    <p className="mt-0.5 text-sm text-[#5C493E] leading-relaxed">{item.caption}</p>
                   </figcaption>
                 </figure>
               );
             })}
           </div>
 
-          <div className="mt-14 pt-10 border-t border-[#E2D7C6] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <p className="text-base text-[#5C493E]">
-              Want something similar made in your size or with your own photo?
-            </p>
-            <Link
-              to="/custom-order"
-              className="rounded-full bg-[#8F2D25] px-6 py-3 text-sm font-medium text-[#FFFCF7] hover:bg-[#71211B] transition-colors shrink-0"
-            >
+          <div className="mt-16 rounded-2xl border border-[#E2D7C6] bg-[#F6F1E7] px-6 py-7 sm:px-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <p className="aipan-eyebrow">Made to order</p>
+              <p className="mt-2 text-base text-[#231A15]">
+                Want something similar made in your size or with your own photo?
+              </p>
+            </div>
+            <Link to="/custom-order" className="btn-primary shrink-0">
               Ask for a custom piece
             </Link>
           </div>
@@ -160,24 +155,24 @@ export default function GalleryPage() {
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}
-          className="fixed inset-0 z-50 bg-[#231A15]/90 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#1C130F]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
           onClick={closeLightbox}
         >
           <div
-            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-sm bg-[#FFFCF7] p-4 sm:p-6"
+            className="aipan-rise relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FFFCF7] p-4 sm:p-6 shadow-2xl ring-1 ring-[#FFFCF7]/10"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={closeLightbox}
               aria-label="Close lightbox"
-              className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F6F1E7] text-[#231A15] hover:text-[#8F2D25] cursor-pointer"
+              className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F6F1E7] text-[#231A15] shadow-sm cursor-pointer transition-colors hover:bg-[#8F2D25] hover:text-[#FFFCF7]"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-              <div className="md:col-span-7 aspect-square rounded-sm bg-[#EDE5D6] overflow-hidden">
+              <div className="md:col-span-7 aspect-square rounded-xl bg-[#EDE5D6] overflow-hidden">
                 <ArtworkMedia
                   image={activeItem.image}
                   webp={activeItem.webp}

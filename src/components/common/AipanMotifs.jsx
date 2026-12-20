@@ -153,6 +153,35 @@ export function AipanDivider({ className = '', tone = 'dark' }) {
 }
 
 /**
+ * Faint concentric lotus mandala used as a decorative section watermark.
+ */
+export function AipanMandala({ className = '' }) {
+  const petals = [0, 45, 90, 135, 180, 225, 270, 315];
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="100" cy="100" r="96" strokeWidth="1" />
+      <circle cx="100" cy="100" r="88" strokeWidth="1" strokeDasharray="2 6" />
+      <circle cx="100" cy="100" r="62" strokeWidth="1" />
+      <circle cx="100" cy="100" r="28" strokeWidth="1" />
+      {petals.map((deg) => (
+        <g key={deg} transform={`rotate(${deg} 100 100)`}>
+          <path d="M100 24C112 44 112 60 100 74C88 60 88 44 100 24Z" strokeWidth="1.1" />
+          <circle cx="100" cy="14" r="2" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+      <circle cx="100" cy="100" r="8" strokeWidth="1.2" />
+      <circle cx="100" cy="100" r="2.5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/**
  * Fallback geometric Aipan composition used only if an image file fails to load.
  */
 export function AipanArtworkFrame({
