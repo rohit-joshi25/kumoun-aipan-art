@@ -17,15 +17,15 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Copy */}
           <div className="lg:col-span-5 space-y-6">
-            <p className="aipan-eyebrow aipan-rise">Handmade in Pithoragarh, Uttarakhand</p>
+            <p className="aipan-eyebrow aipan-rise">Pithoragarh, Uttarakhand</p>
 
             <h1 className="aipan-rise aipan-rise-delay-1 font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium tracking-tight text-[#231A15] leading-[1.06]">
               Hand-painted <span className="text-[#8F2D25]">Aipan art</span> from Kumaon.
             </h1>
 
             <p className="aipan-rise aipan-rise-delay-2 text-base sm:text-lg text-[#5C493E] leading-relaxed max-w-md">
-              Photo frames, wall clocks, pooja thalis, and painted kalash pots made in Pithoragarh,
-              Uttarakhand. Every piece is painted by hand and ordered directly on WhatsApp.
+              Photo frames, wall clocks, pooja thalis, and kalash pots made in Pithoragarh,
+              Uttarakhand. Order directly on WhatsApp.
             </p>
 
             <div className="aipan-rise aipan-rise-delay-2 pt-1 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -46,7 +46,7 @@ export default function HeroSection() {
             <div className="aipan-rise aipan-rise-delay-3 pt-6 border-t border-[#E2D7C6] grid grid-cols-3 max-w-lg">
               <div className="pr-2.5 sm:pr-5">
                 <p className="font-serif text-sm sm:text-base font-medium text-[#231A15]">
-                  Hand-Painted
+                  Made to Order
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-[#5C493E]">
                   Crafted piece by piece
@@ -84,10 +84,6 @@ export default function HeroSection() {
                     fallbackLabel="Om Aipan frame"
                     eager
                   />
-                  <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 inline-flex items-center gap-2 rounded-full bg-[#FFFCF7]/95 px-3.5 py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#231A15] shadow-lg backdrop-blur-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#8F2D25]" aria-hidden="true" />
-                    Painted by hand
-                  </div>
                 </div>
               </div>
               <div className="col-span-4 space-y-3 sm:space-y-4">
